@@ -43,8 +43,6 @@ A pack describes one model: its files, its licences and what it can do. SpriteTa
 | Wan 2.2 14B | Yes | Yes | | 38 GB |
 | Wan 2.2 5B | Yes | | | 18 GB |
 | HunyuanVideo 1.5 | Yes | | | 22 GB |
-| Capybara 0.1 | Yes | | | 37 GB |
-| Kandinsky 5 Lite | Yes | | | 15 GB |
 | SCAIL-2 | | | Yes | 29 GB |
 | Wan Animate 2 | | | Yes | 25 GB |
 | Qwen Image Edit 2511 | Turns the character or object to face a chosen direction before animating | | | 31 GB |

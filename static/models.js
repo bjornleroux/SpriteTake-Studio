@@ -42,6 +42,7 @@
   let task = '';        // which models to list: a key of TASKS, or '' for all
   let wanted = null;    // the model to bring into view at the next draw
   let landed = null;    // where the list stood after that: once someone scrolls on, it stays with them
+  let asked = '';       // the model whose Download was pressed last
   let folder = null;    // where to download to, once someone chose it
   let owed = '';        // the control that had the keyboard focus, while it cannot have it: a button that is busy
   let stale = false;    // a part of the screen that someone is using still shows an older state
@@ -253,7 +254,8 @@
       facts.map((fact) => h('p', { class: 'models-note' }, fact)),
       pack.comfyui_too_old ? h('p', { class: 'models-warning' }, `Needs ComfyUI ${pack.comfyui_min} or newer. Yours is ${view.comfy.version}.`) : null,
       h('div', { class: 'models-modes' }, modes.map(([name, mode]) => modeRow(pack, name, mode, open ? picked : null))),
-      open && waiting.length ? downloadPart(pack, files, picked) : null,
+      packProgress(pack),
+      open && waiting.length && !fetching(pack) ? downloadPart(pack, files, picked) : null,
       licencePart(pack),
       h('details', { 'data-key': `files ${pack.id}` }, h('summary', {}, `Files (${pack.files.filter((file) => file.present).length} of ${pack.files.length} found)`), pack.files.map(fileRow)));
   }
@@ -306,21 +308,51 @@
       h('label', { class: 'models-agree' }, agree, h('span', {}, 'I have read the licence. Following it is my responsibility.')),
       h('div', { class: 'models-row' }, target, button(`Download ${needed.length} file${needed.length === 1 ? '' : 's'}${total ? ` · ${gb(total)}` : ''}`, `download ${pack.id}`, async () => {
         view = await call('/download', { json: { pack: pack.id, modes: [...picked], folder: target.value, accept_licences: agree.checked } });
+        asked = pack.id;
       }, { class: 'primary small', disabled: () => !accepted.has(pack.id) || view.downloads.active })));
   }
 
   // ---------------------------------------------------------------- 3. downloads
 
+  const percent = () => Math.floor((100 * view.downloads.received_bytes) / (view.downloads.total_bytes || 1));
+  function howFar() {
+    const { received_bytes: got, total_bytes: total, bytes_per_second: speed } = view.downloads;
+    return `${gb(got)} of ${gb(total)}${speed ? ` · ${gb(speed)}/s · about ${Math.ceil((total - got) / speed / 60)} min left` : ''}`;
+  }
+  const pause = () => h('button', { type: 'button', class: 'secondary small', onclick: () => call('/download/cancel', { json: {} }).then(progress).catch((error) => say(error.message, true)) }, 'Pause');
+  /** The files being fetched for this model. Models share files, so after a reload it is the one that lists them all. */
+  function queued(pack) {
+    const items = view.downloads.files;
+    const lists = (item) => pack.files.some((file) => file.name === item.name && file.folder === item.folder);
+    return asked ? (asked === pack.id ? items.filter(lists) : []) : items.every(lists) ? items : [];
+  }
+  const fetching = (pack) => view.downloads.active && queued(pack).some((item) => ['waiting', 'downloading', 'checking'].includes(item.status));
+
+  /** The same progress on the model's own card, where Download was pressed: the list of files may be scrolled out of sight. */
+  function packProgress(pack) {
+    const failed = queued(pack).find((item) => item.status === 'failed');
+    const stopped = queued(pack).some((item) => item.status === 'cancelled');
+    const part = (...inside) => h('div', { class: 'models-live', 'data-live': pack.id, hidden: !inside.length }, inside);
+    if (fetching(pack)) {
+      return part(h('div', { class: 'models-row' }, h('strong', {}, `Downloading · ${percent()}%`), h('span', { class: 'models-note' }, howFar()), pause()),
+        h('progress', { max: view.downloads.total_bytes || 1, value: view.downloads.received_bytes, 'aria-label': `Downloading ${pack.name}` }));
+    }
+    if (failed) return part(h('p', { class: 'models-warning' }, `${failed.name} was not downloaded. ${failed.error || ''}`));
+    return stopped ? part(h('p', { class: 'models-note' }, 'Paused. Download again to continue where it stopped.')) : part();
+  }
+
+  /** On the main screen the Models button says how far a download is. */
+  function markButton() {
+    document.querySelector('#modelsButton').textContent = view.downloads.active ? `Models · ${percent()}%` : 'Models';
+  }
+
   function downloadsSection() {
     const { downloads } = view;
     if (!downloads.files.length) return h('section', { class: 'models-progress', hidden: true });
-    const speed = downloads.bytes_per_second;
-    const left = speed ? Math.ceil((downloads.total_bytes - downloads.received_bytes) / speed / 60) : 0;
     const names = { waiting: 'Waiting', downloading: 'Downloading', checking: 'Checking the part already here', done: 'Done', cancelled: 'Paused', failed: 'Failed' };
     return h('section', { class: 'models-section models-progress' },
       h('div', { class: 'models-row' }, h('h3', {}, downloads.active ? 'Downloading' : 'Downloads'),
-        downloads.active ? h('span', { class: 'models-note' }, `${gb(downloads.received_bytes)} of ${gb(downloads.total_bytes)}${speed ? ` · ${gb(speed)}/s · about ${left} min left` : ''}`) : null,
-        downloads.active ? h('button', { type: 'button', class: 'secondary small', onclick: () => call('/download/cancel', { json: {} }).then(progress).catch((error) => say(error.message, true)) }, 'Pause') : null),
+        downloads.active ? h('span', { class: 'models-note' }, howFar()) : null, downloads.active ? pause() : null),
       downloads.files.map((file) => h('div', { class: `models-file ${file.status}` }, h('span', {}, file.name),
         h('small', {}, file.error || `${names[file.status]}${file.status === 'downloading' && file.size ? ` · ${Math.floor((100 * file.received) / file.size)}%` : ''}`),
         h('progress', { max: file.size || 1, value: file.status === 'done' ? file.size || 1 : file.received }))),
@@ -506,6 +538,7 @@
     const target = wanted && !keep && view.comfy.ready && body.querySelector(`[data-pack="${CSS.escape(wanted)}"]`);  // connecting ComfyUI comes first
     if (target) { body.scrollTop += target.getBoundingClientRect().top - body.getBoundingClientRect().top - 12; landed = body.scrollTop; }
     if (machine && (target || (keep && view.comfy.ready))) wanted = null;  // the list still moves until the first screen is complete
+    markButton();
     if (view.downloads.active) follow();
   }
 
@@ -517,6 +550,12 @@
     shown.downloads = downloadsSection();
     old.replaceWith(shown.downloads);
     if (focused) shown.downloads.querySelector('button')?.focus({ preventScroll: true });
+    for (const part of body.querySelectorAll('[data-live]')) {
+      const inUse = part.contains(document.activeElement);
+      const fresh = packProgress(view.packs.find((pack) => pack.id === part.dataset.live));
+      part.replaceWith(fresh);
+      if (inUse) fresh.querySelector('button')?.focus({ preventScroll: true });
+    }
   }
 
   /** Takes in how far the downloads are. A finished file or an end changes what is ready, so then everything is asked again. */
@@ -524,10 +563,12 @@
     const done = (state) => state.files.filter((file) => file.status === 'done').length;
     if (done(downloads) === done(view.downloads) && downloads.active === view.downloads.active) {
       view.downloads = downloads;
+      markButton();
       if (dialog.open && !pressed) drawProgress();
       return;
     }
     view = await call('');
+    markButton();
     if (dialog.open) refresh(); else window.refreshModelStatus?.();
   }
 
@@ -537,7 +578,7 @@
     timer = setTimeout(async () => {
       try { await progress(await call('/downloads')); } catch { /* The next round tries again. */ }
       if (view.downloads.active) follow();
-    }, dialog.open ? 1000 : 5000);
+    }, dialog.open ? 1000 : 2000);
   }
 
   /** Opens the screen; with a model's id, at that model with its download part open. */
@@ -553,5 +594,5 @@
     } catch (error) { say(error.message, true); }
   };
   document.querySelector('#modelsButton').addEventListener('click', () => window.openModels());
-  call('/downloads').then(async (downloads) => { if (downloads.active) { view ??= await call(''); follow(); } }).catch(() => {});  // the page was reloaded meanwhile
+  call('/downloads').then(async (downloads) => { if (downloads.active) { view ??= await call(''); markButton(); follow(); } }).catch(() => {});  // the page was reloaded meanwhile
 })();

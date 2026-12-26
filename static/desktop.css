@@ -724,6 +724,13 @@ progress::-moz-progress-bar { background: var(--mark); }
 .models-file.downloading progress::-webkit-progress-value { background: var(--accent); }
 .models-file.downloading progress::-moz-progress-bar { background: var(--accent); }
 .models-download { margin: 8px 0 6px; padding: 14px; display: grid; gap: 10px; border-radius: var(--radius-l); background: var(--panel); }
+.models-live { margin: 8px 0 6px; padding: 12px 14px; display: grid; gap: 10px; border-radius: var(--radius-l); background: var(--panel); }
+.models-live[hidden] { display: none; }
+.models-live strong { font-weight: 500; font-variant-numeric: tabular-nums; }
+.models-live .models-row > button { margin-left: auto; }
+.models-live progress { height: 6px; }
+.models-live progress::-webkit-progress-value { background: var(--accent); }
+.models-live progress::-moz-progress-bar { background: var(--accent); }
 .models-licence { font-size: var(--type-small); color: var(--text-2); }
 .models-agree { display: flex; align-items: center; gap: 10px; color: var(--text); font-size: var(--type); }
 .models-agree small { color: var(--text-3); }
