@@ -1,12 +1,10 @@
 # SpriteTake Studio
 
-**Calibrated game workflow:** use the **Game workflow** button for shared character
-profiles, native rectangular masters, lossless packed atlases, explicit timing,
-manual landmarks/events/phases, guides, camera/root motion and validated delivery.
-Legacy jobs can be converted explicitly without changing their originals. See
-[the workflow and consumer contract](docs/game-workflow.md).
+SpriteTake Studio turns a picture or a video into game-ready sprites: transparent frames, a sprite sheet and an animated preview. It works for characters, animals, vehicles, objects and effects such as explosions.
 
-SpriteTake Studio turns one coherent animation video into stable, game-ready sprite assets. The order of work is: generate or import a video first, review it, select frames, remove the background, stabilise the subject, then export a sprite sheet.
+1. Make a video from your picture with a video model on your own computer, or import a video you already have.
+2. Pick the frames you want. The background is removed and the subject kept steady.
+3. Export the sprites, or a finished character for Unity.
 
 SpriteTake Studio was called Sprite Studio until December 2026. File formats (`sprite-studio-character/1`), the MCP settings key and tool names (`sprite-studio`, `sprite_studio_status`), environment variables (`SPRITE_STUDIO_…`), the Unity package id and the settings folder keep the old name, so existing files, games and setups go on working.
 
@@ -15,7 +13,8 @@ SpriteTake Studio was called Sprite Studio until December 2026. File formats (`s
 SpriteTake Studio is the workspace. It includes no AI models: it runs the video models you choose in your own [ComfyUI](https://www.comfy.org/download).
 
 1. Install ComfyUI and check that it opens.
-2. Install Python 3.11 to 3.14 ([python.org](https://www.python.org/downloads/)). Then install SpriteTake Studio's own Python packages, from this folder:
+2. Download SpriteTake Studio: on [its GitHub page](https://github.com/bjornleroux/SpriteTake-Studio), choose **Code > Download ZIP** and extract the ZIP to a folder of your choice. Or, with Git: `git clone https://github.com/bjornleroux/SpriteTake-Studio.git`.
+3. Install Python 3.11 to 3.14 ([python.org](https://www.python.org/downloads/)). Then install SpriteTake Studio's own Python packages: open PowerShell in the SpriteTake Studio folder (the one with this README in it) and run:
 
    ```powershell
    py -3.13 -m venv .venv
@@ -25,7 +24,7 @@ SpriteTake Studio is the workspace. It includes no AI models: it runs the video 
    With another version, put its number in place of 3.13.
 
    On a Mac (not tested yet), use `python3 -m venv .venv`, then `.venv/bin/python -m pip install -r requirements.txt`, start it with `.venv/bin/python -m app.main` and open the address it prints (normally `http://127.0.0.1:7865`).
-3. Start SpriteTake Studio. The **Models** screen opens by itself the first time:
+4. Double-click `Start SpriteTake Studio.cmd`. If Windows warns that it comes from the internet or an unknown publisher, that is because the file is not signed; choose to run it. The **Models** screen opens by itself the first time:
    - **ComfyUI**: choose the folder it found, or browse to it. **Test ComfyUI** starts it and checks that it can run the chosen model.
    - **Models**: say what you want to do, and pick one of the models listed for it. Each one shows its maker, features, file size and licence, and for some models the suggested graphics memory. Models whose files you already have are listed first.
 
@@ -119,6 +118,10 @@ With **Motion source: Kimodo** (characters only), no clip is needed: you describ
 Start with a fixed-camera clip containing one unobstructed performer whose feet remain visible. Position lock, prompt enhancement and seamless-loop terminal handling can each be disabled in the form.
 
 H3 driving clips are resampled locally to 24 FPS and letterboxed to 768×768 without cropping. Clips below 5.17 seconds loop only for seamless-loop output; one-shot output holds the final driving pose. Longer clips are rounded to H3's 17n+5 grid and clips over 15.08 seconds are rejected.
+
+### Game workflow
+
+The **Game workflow** button is for characters that need exact, repeatable results: shared character profiles, native rectangular masters, lossless packed atlases, explicit timing, manual landmarks, events and phases, guides, camera and root motion, and validated delivery. Older jobs can be converted without changing their originals. See [the workflow and consumer contract](docs/game-workflow.md).
 
 ## Run
 
