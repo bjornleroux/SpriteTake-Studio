@@ -1,0 +1,323 @@
+{
+ "model": {
+  "class_type": "UNETLoader",
+  "inputs": {
+   "unet_name": "wan2.1_14B_SCAIL_2_int8_convrot.safetensors",
+   "weight_dtype": "default"
+  }
+ },
+ "dpo": {
+  "class_type": "LoraLoaderModelOnly",
+  "inputs": {
+   "model": [
+    "model",
+    0
+   ],
+   "lora_name": "wan2.1_SCAIL_2_DPO_lora_bf16.safetensors",
+   "strength_model": 1.0
+  }
+ },
+ "turbo": {
+  "class_type": "LoraLoaderModelOnly",
+  "inputs": {
+   "model": [
+    "dpo",
+    0
+   ],
+   "lora_name": "lightx2v_I2V_14B_480p_cfg_step_distill_rank64_bf16.safetensors",
+   "strength_model": 0.8
+  }
+ },
+ "shift": {
+  "class_type": "ModelSamplingSD3",
+  "inputs": {
+   "model": [
+    "turbo",
+    0
+   ],
+   "shift": 5.0
+  }
+ },
+ "clip": {
+  "class_type": "CLIPLoader",
+  "inputs": {
+   "clip_name": "umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+   "type": "wan",
+   "device": "default"
+  }
+ },
+ "vae": {
+  "class_type": "VAELoader",
+  "inputs": {
+   "vae_name": "Wan2_1_VAE_bf16.safetensors"
+  }
+ },
+ "vision": {
+  "class_type": "CLIPVisionLoader",
+  "inputs": {
+   "clip_name": "clip_vision_h.safetensors"
+  }
+ },
+ "image": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": ""
+  }
+ },
+ "prompt": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "text": "",
+   "clip": [
+    "clip",
+    0
+   ]
+  }
+ },
+ "negative": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "text": "",
+   "clip": [
+    "clip",
+    0
+   ]
+  }
+ },
+ "clip_file": {
+  "class_type": "LoadVideo",
+  "inputs": {
+   "file": ""
+  }
+ },
+ "clip_frames": {
+  "class_type": "GetVideoComponents",
+  "inputs": {
+   "video": [
+    "clip_file",
+    0
+   ]
+  }
+ },
+ "look": {
+  "class_type": "CLIPVisionEncode",
+  "inputs": {
+   "clip_vision": [
+    "vision",
+    0
+   ],
+   "image": [
+    "image",
+    0
+   ],
+   "crop": "none"
+  }
+ },
+ "finder": {
+  "class_type": "CheckpointLoaderSimple",
+  "inputs": {
+   "ckpt_name": "sam3.1_multiplex_fp16.safetensors"
+  }
+ },
+ "who": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "text": "{tracked}",
+   "clip": [
+    "finder",
+    1
+   ]
+  }
+ },
+ "track_clip": {
+  "class_type": "SAM3_VideoTrack",
+  "inputs": {
+   "images": [
+    "clip_frames",
+    0
+   ],
+   "model": [
+    "finder",
+    0
+   ],
+   "conditioning": [
+    "who",
+    0
+   ],
+   "detection_threshold": 0.5,
+   "max_objects": 1,
+   "detect_interval": 1
+  }
+ },
+ "track_image": {
+  "class_type": "SAM3_VideoTrack",
+  "inputs": {
+   "images": [
+    "image",
+    0
+   ],
+   "model": [
+    "finder",
+    0
+   ],
+   "conditioning": [
+    "who",
+    0
+   ],
+   "detection_threshold": 0.5,
+   "max_objects": 1,
+   "detect_interval": 1
+  }
+ },
+ "masks": {
+  "class_type": "SCAIL2ColoredMask",
+  "inputs": {
+   "driving_track_data": [
+    "track_clip",
+    0
+   ],
+   "ref_track_data": [
+    "track_image",
+    0
+   ],
+   "object_indices": "",
+   "sort_by": "left_to_right",
+   "replacement_mode": false
+  }
+ },
+ "start": {
+  "class_type": "WanSCAILToVideo",
+  "inputs": {
+   "positive": [
+    "prompt",
+    0
+   ],
+   "negative": [
+    "negative",
+    0
+   ],
+   "vae": [
+    "vae",
+    0
+   ],
+   "width": 640,
+   "height": 640,
+   "length": 81,
+   "batch_size": 1,
+   "pose_video": [
+    "clip_frames",
+    0
+   ],
+   "pose_video_mask": [
+    "masks",
+    0
+   ],
+   "replacement_mode": false,
+   "pose_strength": 1.0,
+   "pose_start": 0.0,
+   "pose_end": 1.0,
+   "reference_image": [
+    "image",
+    0
+   ],
+   "reference_image_mask": [
+    "masks",
+    1
+   ],
+   "clip_vision_output": [
+    "look",
+    0
+   ],
+   "video_frame_offset": 0,
+   "previous_frame_count": 5
+  }
+ },
+ "sampler": {
+  "class_type": "KSamplerSelect",
+  "inputs": {
+   "sampler_name": "euler"
+  }
+ },
+ "steps": {
+  "class_type": "BasicScheduler",
+  "inputs": {
+   "model": [
+    "turbo",
+    0
+   ],
+   "scheduler": "simple",
+   "steps": 6,
+   "denoise": 1.0
+  }
+ },
+ "sample": {
+  "class_type": "SamplerCustom",
+  "inputs": {
+   "model": [
+    "shift",
+    0
+   ],
+   "add_noise": true,
+   "noise_seed": 0,
+   "cfg": 1.0,
+   "positive": [
+    "start",
+    0
+   ],
+   "negative": [
+    "start",
+    1
+   ],
+   "sampler": [
+    "sampler",
+    0
+   ],
+   "sigmas": [
+    "steps",
+    0
+   ],
+   "latent_image": [
+    "start",
+    2
+   ]
+  }
+ },
+ "decode": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "sample",
+    1
+   ],
+   "vae": [
+    "vae",
+    0
+   ]
+  }
+ },
+ "video": {
+  "class_type": "CreateVideo",
+  "inputs": {
+   "images": [
+    "decode",
+    0
+   ],
+   "fps": 16.0
+  }
+ },
+ "save": {
+  "class_type": "SaveVideo",
+  "inputs": {
+   "video": [
+    "video",
+    0
+   ],
+   "filename_prefix": "SpriteStudio",
+   "format": "mp4",
+   "codec": "h264",
+   "format.codec": "h264",
+   "format.codec.encoding": "re-encode",
+   "format.codec.encoding.crf": 16.0
+  }
+ }
+}

@@ -1,0 +1,138 @@
+{
+  "format": 1,
+  "id": "wan_animate2",
+  "name": "Wan Animate 2",
+  "maker": "Alibaba",
+  "engine": "workflow",
+  "summary": "Your character follows the movement in a motion clip. Made for people and animals, not for objects or effects.",
+  "memory_gb": 16,
+  "comfyui_min": "0.48.0",
+  "render": {
+    "size": 640,
+    "fps": 16,
+    "lengths": [
+      33,
+      49,
+      65,
+      81
+    ]
+  },
+  "prompt_style": "plain",
+  "licences": {
+    "apache": {
+      "name": "Apache License 2.0",
+      "url": "https://www.apache.org/licenses/LICENSE-2.0",
+      "summary": "Free to use, including in commercial games, in every country.",
+      "commercial": "yes"
+    },
+    "mit": {
+      "name": "MIT License",
+      "url": "https://opensource.org/license/mit",
+      "summary": "Free to use, including in commercial games, in every country.",
+      "commercial": "yes"
+    }
+  },
+  "files": [
+    {
+      "key": "model",
+      "name": "wan_animate_2_distill_int8_convrot.safetensors",
+      "folder": "diffusion_models",
+      "url": "https://huggingface.co/Comfy-Org/Wan-Animate-2/resolve/e7181fe1896b7f2ce34120d1a3663413548240d7/diffusion_models/wan_animate_2_distill_int8_convrot.safetensors",
+      "size": 16653175528,
+      "sha256": "d2e566ecac3f164cb1a6b63dc7d868d6678c9affa49fbceb3abe4f9458f89c8a",
+      "licence": "apache",
+      "alternatives": [
+        "wan_animate_2_distill_bf16.safetensors"
+      ]
+    },
+    {
+      "key": "text_encoder",
+      "name": "umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+      "folder": "text_encoders",
+      "url": "https://huggingface.co/Comfy-Org/Wan-Animate-2/resolve/e7181fe1896b7f2ce34120d1a3663413548240d7/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+      "size": 6735906897,
+      "sha256": "c3355d30191f1f066b26d93fba017ae9809dce6c627dda5f6a66eaa651204f68",
+      "licence": "apache",
+      "alternatives": [
+        "umt5_xxl_fp16.safetensors"
+      ]
+    },
+    {
+      "key": "image_encoder",
+      "name": "clip_vision_h.safetensors",
+      "folder": "clip_vision",
+      "url": "https://huggingface.co/Comfy-Org/Wan-Animate-2/resolve/e7181fe1896b7f2ce34120d1a3663413548240d7/clip_vision/clip_vision_h.safetensors",
+      "size": 1264219396,
+      "sha256": "64a7ef761bfccbadbaa3da77366aac4185a6c58fa5de5f589b42a65bcc21f161",
+      "licence": "mit"
+    },
+    {
+      "key": "vae",
+      "name": "Wan2_1_VAE_bf16.safetensors",
+      "folder": "vae",
+      "url": "https://huggingface.co/Comfy-Org/Wan-Animate-2/resolve/e7181fe1896b7f2ce34120d1a3663413548240d7/vae/Wan2_1_VAE_bf16.safetensors",
+      "size": 253806278,
+      "sha256": "1ab9a32cc2c740f6e39d80d367ce5dcc28db8c71b79b28670546b8973e9d75f9",
+      "licence": "apache",
+      "alternatives": [
+        "wan_2.1_vae.safetensors"
+      ]
+    }
+  ],
+  "modes": {
+    "guided": {
+      "label": "Follow a motion clip",
+      "files": [
+        "model",
+        "text_encoder",
+        "image_encoder",
+        "vae"
+      ],
+      "graph": "guided.json",
+      "inputs": {
+        "image": [
+          [
+            "image",
+            "image"
+          ]
+        ],
+        "motion_video": [
+          [
+            "clip_file",
+            "file"
+          ]
+        ],
+        "prompt": [
+          [
+            "motion",
+            "text"
+          ]
+        ],
+        "seed": [
+          [
+            "sample",
+            "noise_seed"
+          ]
+        ],
+        "frames": [
+          [
+            "start",
+            "length"
+          ]
+        ],
+        "width": [
+          [
+            "start",
+            "width"
+          ]
+        ],
+        "height": [
+          [
+            "start",
+            "height"
+          ]
+        ]
+      }
+    }
+  }
+}

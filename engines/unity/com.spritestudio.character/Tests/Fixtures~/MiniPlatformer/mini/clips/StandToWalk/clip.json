@@ -1,0 +1,283 @@
+{
+  "schema": "sprite-studio-clip/1",
+  "name": "StandToWalk",
+  "state": null,
+  "transition": "StandToWalk",
+  "kind": "gait_change",
+  "side": null,
+  "playback": "once",
+  "source": {
+    "job_id": "c3c3c3c3c3c3",
+    "export_id": "3d5feec59c3a4909",
+    "validation_status": "draft"
+  },
+  "timebase": {
+    "fps": 24.0,
+    "frame_count": 4,
+    "duration_s": 0.16666666666666666,
+    "ticks": 4
+  },
+  "pixels_per_unit": 40.0,
+  "pixels_per_unit_provenance": "declared profile calibration; standing output not measured",
+  "frames": [
+    {
+      "index": 0,
+      "time_s": 0.0,
+      "duration_s": 0.020833333333333332,
+      "ticks": 1,
+      "empty": false,
+      "page": 0,
+      "rect": {
+        "x": 2,
+        "y": 134,
+        "width": 12,
+        "height": 40
+      },
+      "trim_rect": {
+        "x": 34,
+        "y": 50,
+        "width": 12,
+        "height": 40
+      },
+      "logical_size": {
+        "width": 80,
+        "height": 100
+      },
+      "pivot_px": {
+        "x": 40.0,
+        "y": 90.0
+      },
+      "pivot_norm_unity": [
+        0.5,
+        0.0
+      ]
+    },
+    {
+      "index": 1,
+      "time_s": 0.020833333333333332,
+      "duration_s": 0.04166666666666667,
+      "ticks": 1,
+      "empty": false,
+      "page": 0,
+      "rect": {
+        "x": 2,
+        "y": 2,
+        "width": 13,
+        "height": 40
+      },
+      "trim_rect": {
+        "x": 34,
+        "y": 50,
+        "width": 13,
+        "height": 40
+      },
+      "logical_size": {
+        "width": 80,
+        "height": 100
+      },
+      "pivot_px": {
+        "x": 40.0,
+        "y": 90.0
+      },
+      "pivot_norm_unity": [
+        0.46153846153846156,
+        0.0
+      ]
+    },
+    {
+      "index": 2,
+      "time_s": 0.0625,
+      "duration_s": 0.04166666666666666,
+      "ticks": 1,
+      "empty": false,
+      "page": 0,
+      "rect": {
+        "x": 2,
+        "y": 46,
+        "width": 13,
+        "height": 40
+      },
+      "trim_rect": {
+        "x": 34,
+        "y": 50,
+        "width": 13,
+        "height": 40
+      },
+      "logical_size": {
+        "width": 80,
+        "height": 100
+      },
+      "pivot_px": {
+        "x": 40.0,
+        "y": 90.0
+      },
+      "pivot_norm_unity": [
+        0.46153846153846156,
+        0.0
+      ]
+    },
+    {
+      "index": 3,
+      "time_s": 0.10416666666666666,
+      "duration_s": 0.0625,
+      "ticks": 1,
+      "empty": false,
+      "page": 0,
+      "rect": {
+        "x": 2,
+        "y": 90,
+        "width": 13,
+        "height": 40
+      },
+      "trim_rect": {
+        "x": 34,
+        "y": 50,
+        "width": 13,
+        "height": 40
+      },
+      "logical_size": {
+        "width": 80,
+        "height": 100
+      },
+      "pivot_px": {
+        "x": 40.0,
+        "y": 90.0
+      },
+      "pivot_norm_unity": [
+        0.46153846153846156,
+        0.0
+      ]
+    }
+  ],
+  "pages": [
+    "page_000.png"
+  ],
+  "ground_y_px": 90.0,
+  "direction": "right",
+  "mirrorable": true,
+  "root_motion": {
+    "policy": "preserve",
+    "apply_authored_travel": false,
+    "root_offsets_px": [
+      null,
+      null,
+      null,
+      null
+    ],
+    "steps": [
+      {
+        "from": 0,
+        "to": 1,
+        "dx_px": null,
+        "forward_px": null,
+        "speed_px_per_second": null,
+        "measured": false
+      },
+      {
+        "from": 1,
+        "to": 2,
+        "dx_px": null,
+        "forward_px": null,
+        "speed_px_per_second": null,
+        "measured": false
+      },
+      {
+        "from": 2,
+        "to": 3,
+        "dx_px": null,
+        "forward_px": null,
+        "speed_px_per_second": null,
+        "measured": false
+      }
+    ],
+    "drawn_ground_speed_px_per_second": null,
+    "drawn_ground_speed_mps": null,
+    "speed_curve_mps": [
+      null,
+      null,
+      null
+    ],
+    "entry_speed_mps": null,
+    "exit_speed_mps": null
+  },
+  "camera_offsets_px": [
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ]
+  ],
+  "contacts": {
+    "left_foot": [],
+    "right_foot": []
+  },
+  "events": [],
+  "phases": [],
+  "graph": {
+    "entry_hub": "Stand",
+    "exit_hub": "WalkContactLeft",
+    "windows": [
+      {
+        "frame": 3,
+        "hub": "WalkContactLeft",
+        "next_clips": []
+      }
+    ],
+    "interrupts": [
+      {
+        "start": 0,
+        "end": 3,
+        "policy": "wait_for_window"
+      }
+    ]
+  },
+  "handover": {
+    "entry": {
+      "action": "Idle",
+      "frame": 0,
+      "phase": 0,
+      "hub": "Stand",
+      "loop_frame_count": 4,
+      "job_id": "a1a1a1a1a1a1"
+    },
+    "exit": {
+      "action": "Walk",
+      "frame": 3,
+      "phase": 0,
+      "hub": "WalkContactLeft",
+      "loop_frame_count": 6,
+      "job_id": "b2b2b2b2b2b2"
+    }
+  },
+  "validation": {
+    "status": "draft",
+    "checks": {
+      "calibration": "unchecked",
+      "scale_consistency": "unchecked",
+      "tracking": "passed",
+      "annotations": "passed",
+      "clipping": "passed",
+      "timing": "passed",
+      "anchor": "passed",
+      "contacts": "unchecked",
+      "continuity": "passed",
+      "join_motion": "passed",
+      "pose_graph": "unchecked",
+      "root_travel": "unchecked",
+      "alpha_contamination": "passed",
+      "alpha_holes": "passed",
+      "guide_removal": "passed"
+    }
+  }
+}

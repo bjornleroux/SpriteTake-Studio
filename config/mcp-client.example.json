@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "sprite-studio": {
+      "command": "C:\\path\\to\\SpriteStudio\\.venv-mcp\\Scripts\\python.exe",
+      "args": ["C:\\path\\to\\SpriteStudio\\tools\\sprite_studio_mcp.py"]
+    }
+  }
+}

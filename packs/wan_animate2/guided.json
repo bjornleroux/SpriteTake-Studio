@@ -1,0 +1,287 @@
+{
+ "model": {
+  "class_type": "UNETLoader",
+  "inputs": {
+   "unet_name": "wan_animate_2_distill_int8_convrot.safetensors",
+   "weight_dtype": "default"
+  }
+ },
+ "cache": {
+  "class_type": "WanAnimate2Cache",
+  "inputs": {
+   "model": [
+    "model",
+    0
+   ],
+   "device": "gpu",
+   "dtype": "int8"
+  }
+ },
+ "shift": {
+  "class_type": "ModelSamplingSD3",
+  "inputs": {
+   "model": [
+    "cache",
+    0
+   ],
+   "shift": 5.0
+  }
+ },
+ "clip": {
+  "class_type": "CLIPLoader",
+  "inputs": {
+   "clip_name": "umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+   "type": "wan",
+   "device": "default"
+  }
+ },
+ "vae": {
+  "class_type": "VAELoader",
+  "inputs": {
+   "vae_name": "Wan2_1_VAE_bf16.safetensors"
+  }
+ },
+ "vision": {
+  "class_type": "CLIPVisionLoader",
+  "inputs": {
+   "clip_name": "clip_vision_h.safetensors"
+  }
+ },
+ "image": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": ""
+  }
+ },
+ "prompt": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "text": "Character Description: the {subject} in the reference image, with the same {looks} and art style, {whole} in view.\nBackground description: one plain, flat, evenly lit neutral gray (#808080) backdrop that fills the whole frame.",
+   "clip": [
+    "clip",
+    0
+   ]
+  }
+ },
+ "negative": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "text": "色调艳丽，过曝，静态，细节模糊不清，字幕，风格，作品，画作，画面，静止，整体发灰，最差质量，低质量，JPEG压缩残留，丑陋的，残缺的，多余的手指，画得不好的手部，画得不好的脸部，畸形的，毁容的，形态畸形的肢体，手指融合，静止不动的画面，杂乱的背景，三条腿，背景人很多，倒着走",
+   "clip": [
+    "clip",
+    0
+   ]
+  }
+ },
+ "motion": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "text": "",
+   "clip": [
+    "clip",
+    0
+   ]
+  }
+ },
+ "clip_file": {
+  "class_type": "LoadVideo",
+  "inputs": {
+   "file": ""
+  }
+ },
+ "clip_frames": {
+  "class_type": "GetVideoComponents",
+  "inputs": {
+   "video": [
+    "clip_file",
+    0
+   ]
+  }
+ },
+ "look": {
+  "class_type": "CLIPVisionEncode",
+  "inputs": {
+   "clip_vision": [
+    "vision",
+    0
+   ],
+   "image": [
+    "image",
+    0
+   ],
+   "crop": "none"
+  }
+ },
+ "first": {
+  "class_type": "ImageFromBatch",
+  "inputs": {
+   "image": [
+    "clip_frames",
+    0
+   ],
+   "batch_index": 0,
+   "length": 1
+  }
+ },
+ "pose_look": {
+  "class_type": "CLIPVisionEncode",
+  "inputs": {
+   "clip_vision": [
+    "vision",
+    0
+   ],
+   "image": [
+    "first",
+    0
+   ],
+   "crop": "none"
+  }
+ },
+ "start": {
+  "class_type": "WanAnimate2ToVideo",
+  "inputs": {
+   "positive": [
+    "prompt",
+    0
+   ],
+   "negative": [
+    "negative",
+    0
+   ],
+   "positive_pose": [
+    "motion",
+    0
+   ],
+   "vae": [
+    "vae",
+    0
+   ],
+   "width": 640,
+   "height": 640,
+   "length": 81,
+   "batch_size": 1,
+   "reference_image": [
+    "image",
+    0
+   ],
+   "pose_video": [
+    "clip_frames",
+    0
+   ],
+   "clip_vision_output": [
+    "look",
+    0
+   ],
+   "clip_vision_output_pose": [
+    "pose_look",
+    0
+   ],
+   "video_frame_offset": 0,
+   "pose_strength": 1.0,
+   "pose_start_percent": 0.0,
+   "pose_end_percent": 1.0,
+   "reference_image_strength": 1.0
+  }
+ },
+ "sampler": {
+  "class_type": "KSamplerSelect",
+  "inputs": {
+   "sampler_name": "lcm"
+  }
+ },
+ "steps": {
+  "class_type": "BasicScheduler",
+  "inputs": {
+   "model": [
+    "cache",
+    0
+   ],
+   "scheduler": "simple",
+   "steps": 10,
+   "denoise": 1.0
+  }
+ },
+ "sample": {
+  "class_type": "SamplerCustom",
+  "inputs": {
+   "model": [
+    "shift",
+    0
+   ],
+   "add_noise": true,
+   "noise_seed": 0,
+   "cfg": 1.0,
+   "positive": [
+    "start",
+    0
+   ],
+   "negative": [
+    "start",
+    1
+   ],
+   "sampler": [
+    "sampler",
+    0
+   ],
+   "sigmas": [
+    "steps",
+    0
+   ],
+   "latent_image": [
+    "start",
+    2
+   ]
+  }
+ },
+ "trim": {
+  "class_type": "TrimVideoLatent",
+  "inputs": {
+   "samples": [
+    "sample",
+    0
+   ],
+   "trim_amount": [
+    "start",
+    3
+   ]
+  }
+ },
+ "decode": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "trim",
+    0
+   ],
+   "vae": [
+    "vae",
+    0
+   ]
+  }
+ },
+ "video": {
+  "class_type": "CreateVideo",
+  "inputs": {
+   "images": [
+    "decode",
+    0
+   ],
+   "fps": 16.0
+  }
+ },
+ "save": {
+  "class_type": "SaveVideo",
+  "inputs": {
+   "video": [
+    "video",
+    0
+   ],
+   "filename_prefix": "SpriteStudio",
+   "format": "mp4",
+   "codec": "h264",
+   "format.codec": "h264",
+   "format.codec.encoding": "re-encode",
+   "format.codec.encoding.crf": 16.0
+  }
+ }
+}

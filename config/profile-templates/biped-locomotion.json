@@ -1,0 +1,29 @@
+{
+  "description": "Generic two-legged character with stand, crouch, walk, run, sneak, air and turned hubs. Add character_id, profile_id and standing_height (export pixels), then adjust hubs, edges and tolerances.",
+  "visual_style": "pixel art",
+  "physical_height_metres": null,
+  "scale_tolerance": 0.02,
+  "contact_tolerance": 2,
+  "pose_tolerance": 4,
+  "continuity_factor": 1.5,
+  "speed_tolerance": 0.05,
+  "targets": {"fps": 24},
+  "hubs": [
+    {"name": "Stand", "group": "Stand"},
+    {"name": "Crouch", "group": "Crouch"},
+    {"name": "WalkContactLeft", "group": "Walk", "side": "left"},
+    {"name": "WalkContactRight", "group": "Walk", "side": "right"},
+    {"name": "RunContactLeft", "group": "Run", "side": "left"},
+    {"name": "RunContactRight", "group": "Run", "side": "right"},
+    {"name": "SneakContactLeft", "group": "Sneak", "side": "left"},
+    {"name": "SneakContactRight", "group": "Sneak", "side": "right"},
+    {"name": "Air", "group": "Air"},
+    {"name": "Turned", "group": "Turned"}
+  ],
+  "required_edges": [
+    ["Stand", "Walk"], ["Walk", "Stand"], ["Stand", "Run"], ["Run", "Stand"],
+    ["Stand", "Sneak"], ["Sneak", "Stand"], ["Walk", "Run"], ["Run", "Walk"],
+    ["Walk", "Sneak"], ["Sneak", "Walk"], ["Run", "Sneak"], ["Sneak", "Run"]
+  ],
+  "uniform_sheet_path": "art-source/{character_id}/{character_id}_{clip_name}.png"
+}

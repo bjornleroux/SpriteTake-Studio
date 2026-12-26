@@ -1,0 +1,224 @@
+{
+ "plain": [
+  {
+   "arguments": [
+    " The knight swings a sword. ",
+    "loop",
+    true,
+    "reference",
+    124,
+    false,
+    null,
+    null,
+    "h3"
+   ],
+   "text": "subject_definitions:\n<Subject 1> is the complete character in <Picture 1>, with its exact identity, face or helmet, body proportions, clothing, accessories, colours, outlines, texture and original art style.\n\nsummary:\n[reference generation] One 5.17-second, 24 FPS single-shot sprite animation of <Subject 1>, fully visible in front of one plain, flat, evenly lit neutral-gray (#808080) backdrop that fills the whole frame from edge to edge, who performs the action.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - identity, costume, proportions, palette and art style.\n\ndetailed_description:\nThe target video is a game sprite animation in the art style of <Picture 1>, with even, flat lighting.\n[Shot 1] A static orthographic shot frames the entire body of <Subject 1> at constant scale, centred in a square frame, in front of one plain, flat, evenly lit neutral-gray (#808080) backdrop that fills the whole frame from edge to edge. The camera holds a static shot for the whole video. From 0.0s to 0.9s, the character anticipates the action while keeping the full body visible. From 0.9s to 3.7s, the character repeats the motion continuously: The knight swings a sword. From 3.7s to 5.2s, the cycle continues at the same cadence and returns exactly to the opening pose for a clean loop. The camera, scale, lighting, backdrop, ground line and character design stay identical in every frame, and the whole body stays inside the frame.\n\noverall_soundscape: N/A\n\nnon_diegetic_music: N/A"
+  },
+  {
+   "arguments": [
+    " The knight swings a sword. ",
+    "return",
+    true,
+    "first_frame",
+    192,
+    false,
+    null,
+    null,
+    "h3"
+   ],
+   "text": "For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.\n\nintegrated_multimodal_description: [Shot 1] Game sprite animation in the art style of Picture 1. The character begins in the position, framing, scale, facing direction and ground line established by Picture 1, with the same identity, proportions, outfit and colours, in front of one plain, flat, evenly lit neutral-gray (#808080) backdrop that fills the whole frame from edge to edge. A static orthographic shot holds for the whole 8.00-second video. From 0.0s to 1.4s, the character anticipates the action while keeping the full body visible. From 1.4s to 5.8s, the character performs the motion once: The knight swings a sword. From 5.8s to 8.0s, the character recovers naturally and returns to the original stance. The camera, scale, lighting, backdrop, ground line and character design stay identical in every frame, and the whole body stays inside the frame.\n\noverall_soundscape: N/A\n\nnon_diegetic_music: N/A"
+  },
+  {
+   "arguments": [
+    " The knight swings a sword. ",
+    "hold",
+    true,
+    "first_last",
+    124,
+    false,
+    "#00ff00",
+    null,
+    "h3"
+   ],
+   "text": "How the reference pictures align with the target video — Picture 1 (from Shot 1) aligns with the 0.00-second mark of the target video; Picture 2 (from Shot 1) aligns with the 5.17-second mark of the target video.\n\nintegrated_multimodal_description: [Shot 1] Game sprite animation in the art style of Picture 1. The character begins in the position, framing, scale, facing direction and ground line established by Picture 1, with the same identity, proportions, outfit and colours, in front of one plain, flat, evenly lit bright green (#00ff00) backdrop that fills the whole frame from edge to edge. A static orthographic shot holds for the whole 5.17-second video. From 0.0s to 0.9s, the character anticipates the action while keeping the full body visible. From 0.9s to 3.7s, the character performs the motion once: The knight swings a sword. From 3.7s to 5.2s, the character completes the action once and holds the final readable pose. Over the final second the character moves continuously into the pose, position and composition established by Picture 2 and settles there at the end of the shot. The camera, scale, lighting, backdrop, ground line and character design stay identical in every frame, and the whole body stays inside the frame.\n\noverall_soundscape: N/A\n\nnon_diegetic_music: N/A"
+  },
+  {
+   "arguments": [
+    " The knight swings a sword. ",
+    "loop",
+    true,
+    "reference",
+    124,
+    true,
+    null,
+    null,
+    "h3"
+   ],
+   "text": "subject_definitions:\n<Subject 1> is the complete character in <Picture 1>, with its exact identity, face or helmet, body proportions, clothing, accessories, colours, outlines, texture and original art style.\n<Subject 2> is the full-body motion in <Video 1>: its action, cadence and broad pose progression.\n\nsummary:\n[reference generation] One 5.17-second, 24 FPS single-shot sprite animation of <Subject 1>, fully visible in front of one plain, flat, evenly lit neutral-gray (#808080) backdrop that fills the whole frame from edge to edge, who performs <Subject 2>.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - identity, costume, proportions, palette and art style.\n<Subject 2> (appears in [Shot 1]): attribute_transfer - the motion, cadence and pose progression transfer to <Subject 1>; appearance, camera, framing and backdrop come from <Subject 1> and the shot description.\n\ndetailed_description:\nThe target video is a game sprite animation in the art style of <Picture 1>, with even, flat lighting.\n[Shot 1] A static orthographic shot frames the entire body of <Subject 1> at constant scale, centred in a square frame, in front of one plain, flat, evenly lit neutral-gray (#808080) backdrop that fills the whole frame from edge to edge. The camera holds a static shot for the whole video. From 0.0s to 0.9s, the character anticipates the action while keeping the full body visible. From 0.9s to 3.7s, the character repeats the motion continuously: The knight swings a sword. From 3.7s to 5.2s, the cycle continues at the same cadence and returns exactly to the opening pose for a clean loop. The camera, scale, lighting, backdrop, ground line and character design stay identical in every frame, and the whole body stays inside the frame.\n\noverall_soundscape: N/A\n\nnon_diegetic_music: N/A"
+  },
+  {
+   "arguments": [
+    " The knight swings a sword. ",
+    "hold",
+    true,
+    "reference",
+    124,
+    true,
+    null,
+    "From 0.0s to 5.0s, the character climbs.",
+    "h3"
+   ],
+   "text": "subject_definitions:\n<Subject 1> is the complete character in <Picture 1>, with its exact identity, face or helmet, body proportions, clothing, accessories, colours, outlines, texture and original art style.\n<Subject 2> is the full-body motion in <Video 1>: its action, cadence and broad pose progression.\n\nsummary:\n[reference generation] One 5.17-second, 24 FPS single-shot sprite animation of <Subject 1>, fully visible in front of one plain, flat, evenly lit neutral-gray (#808080) backdrop that fills the whole frame from edge to edge, who performs <Subject 2>.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - identity, costume, proportions, palette and art style.\n<Subject 2> (appears in [Shot 1]): attribute_transfer - the motion, cadence and pose progression transfer to <Subject 1>; appearance, camera, framing and backdrop come from <Subject 1> and the shot description.\n\ndetailed_description:\nThe target video is a game sprite animation in the art style of <Picture 1>, with even, flat lighting.\n[Shot 1] A static orthographic shot frames the entire body of <Subject 1> at constant scale, centred in a square frame, in front of one plain, flat, evenly lit neutral-gray (#808080) backdrop that fills the whole frame from edge to edge. The camera holds a static shot for the whole video. The knight swings a sword. From 0.0s to 5.0s, the character climbs. The camera, scale, lighting, backdrop, ground line and character design stay identical in every frame, and the whole body stays inside the frame.\n\noverall_soundscape: N/A\n\nnon_diegetic_music: N/A"
+  },
+  {
+   "arguments": [
+    " The knight swings a sword. ",
+    "loop",
+    true,
+    "first_frame",
+    124,
+    false,
+    null,
+    null,
+    "plain"
+   ],
+   "text": "The knight swings a sword. The motion repeats at a steady rhythm and ends in the same pose it started in. A 2D game sprite animation with the same character design, outfit, colours and art style throughout. The whole body stays in view at one constant size in front of one plain, flat, evenly lit neutral-gray (#808080) backdrop that fills the whole frame from edge to edge. The camera is completely still and the lighting is even."
+  },
+  {
+   "arguments": [
+    " The knight swings a sword. ",
+    "hold",
+    false,
+    "reference",
+    124,
+    false,
+    null,
+    null,
+    "h3"
+   ],
+   "text": "The knight swings a sword."
+  }
+ ],
+ "game": [
+  {
+   "function": "structured_prompt",
+   "action": "The knight climbs.",
+   "controls": {
+    "motion_mode": "in_place_gait",
+    "facing": "right",
+    "end_facing": null,
+    "entry_hub": null,
+    "exit_hub": "Stand",
+    "camera_mode": "fixed"
+   },
+   "arguments": [
+    "pixel art",
+    "loop",
+    null
+   ],
+   "text": "The knight climbs. Preserve character identity, anatomy, proportions, colours and pixel art. Keep the full character visible at constant scale on one plain, flat, evenly lit neutral grey (#808080) backdrop that fills the whole frame from edge to edge. Fixed orthographic camera; no pan, zoom or rotation. Move naturally in place, as if on a treadmill, without moving across the screen. Start facing right; finish facing right. Entry pose: unspecified. Exit pose: Stand. Complete exactly one cycle with compatible opening and closing poses."
+  },
+  {
+   "function": "structured_prompt",
+   "action": "The knight climbs.",
+   "controls": {
+    "motion_mode": "travelling_interaction",
+    "facing": "left",
+    "end_facing": null,
+    "entry_hub": "RunContactLeft",
+    "exit_hub": "Stand",
+    "camera_mode": "tracking"
+   },
+   "arguments": [
+    "pixel art",
+    "loop",
+    "#00ff00"
+   ],
+   "text": "The knight climbs. Preserve character identity, anatomy, proportions, colours and pixel art. Keep the full character visible at constant scale on one plain, flat, evenly lit bright green (#00ff00) backdrop that fills the whole frame from edge to edge. Translation-only tracking camera follows the action; keep scale constant, without zoom or rotation. Allow character root travel and maintain hand/foot contact with the declared surfaces. Start facing left; finish facing left. Entry pose: RunContactLeft. Exit pose: Stand. Complete exactly one cycle with compatible opening and closing poses."
+  },
+  {
+   "function": "structured_prompt",
+   "action": "The knight climbs.",
+   "controls": {
+    "motion_mode": "foot_pivot_turn",
+    "facing": "right",
+    "end_facing": "left",
+    "entry_hub": null,
+    "exit_hub": "Stand",
+    "camera_mode": "fixed"
+   },
+   "arguments": [
+    "pixel art",
+    "hold",
+    null
+   ],
+   "text": "The knight climbs. Preserve character identity, anatomy, proportions, colours and pixel art. Keep the full character visible at constant scale on one plain, flat, evenly lit neutral grey (#808080) backdrop that fills the whole frame from edge to edge. Fixed orthographic camera; no pan, zoom or rotation. Turn through foot pivots, twisting feet and transferring weight. Do not rotate the entire image or use exaggerated marching steps. Start facing right; finish facing left. Entry pose: unspecified. Exit pose: Stand. Hold the declared exit pose."
+  },
+  {
+   "function": "h3_transition_prompt",
+   "action": "The knight climbs.",
+   "controls": {
+    "motion_mode": "in_place_gait",
+    "facing": "right",
+    "end_facing": null,
+    "entry_hub": null,
+    "exit_hub": "Stand",
+    "camera_mode": "fixed"
+   },
+   "arguments": [
+    "pixel art",
+    "#00ff00",
+    124,
+    "first_last",
+    22,
+    39,
+    false
+   ],
+   "text": "How the reference pictures align with the target video — Picture 1 (from Shot 1) aligns with the 0.00-second mark of the target video; Picture 2 (from Shot 1) aligns with the 5.17-second mark of the target video.\n\nintegrated_multimodal_description: [Shot 1] pixel art, game sprite animation. A static side-view shot frames the full body of the character at constant scale, centred, facing right, in front of one plain, flat, evenly lit bright green (#00ff00) backdrop that fills the whole frame from edge to edge. The camera holds a static shot for the whole video. The character begins in the position and framing established by Picture 1, in its declared pose. The knight climbs. The character moves naturally in place, as if on a treadmill, without moving across the screen. The movement changes continuously, and over the final second the character settles into the pose, position and composition established by Picture 2, the stand pose, at the end of the shot. The character's identity, outfit, proportions, colours and art style stay identical throughout, and the backdrop stays the same single flat colour from edge to edge in every frame.\n\noverall_soundscape: N/A\n\nnon_diegetic_music: N/A"
+  },
+  {
+   "function": "h3_transition_prompt",
+   "action": "The knight climbs.",
+   "controls": {
+    "motion_mode": "in_place_gait",
+    "facing": "right",
+    "end_facing": null,
+    "entry_hub": "RunContactLeft",
+    "exit_hub": "Stand",
+    "camera_mode": "fixed"
+   },
+   "arguments": [
+    "pixel art",
+    "#00ff00",
+    124,
+    "anchored_i2v",
+    22,
+    39,
+    false
+   ],
+   "text": "How the guide clips align with the target video — the opening guide clip fills 0.00 to 0.92 seconds of the target video; the closing guide clip fills 3.54 to 5.17 seconds of the target video.\n\nintegrated_multimodal_description: [Shot 1] pixel art, game sprite animation. A static side-view shot frames the full body of the character at constant scale, centred, facing right, in front of one plain, flat, evenly lit bright green (#00ff00) backdrop that fills the whole frame from edge to edge. The camera holds a static shot for the whole video. From 0.00 to 0.92 seconds the video is the supplied opening guide clip: the character moves through its motion and reaches the run contact left pose. From 0.92 to 3.54 seconds the knight climbs: the character carries the opening motion forward at the same speed, rhythm and direction and changes smoothly into the closing motion. The character moves naturally in place, as if on a treadmill, without moving across the screen. At 3.54 seconds the character is in the stand pose and its pose, timing and position meet the first frame of the supplied closing guide clip, which plays to the end at 5.17 seconds. The character's identity, outfit, proportions, colours and art style stay identical throughout, and the backdrop stays the same single flat colour from edge to edge in every frame.\n\noverall_soundscape: N/A\n\nnon_diegetic_music: N/A"
+  },
+  {
+   "function": "h3_transition_prompt",
+   "action": "The knight climbs.",
+   "controls": {
+    "motion_mode": "jump",
+    "facing": "right",
+    "end_facing": null,
+    "entry_hub": null,
+    "exit_hub": "Stand",
+    "camera_mode": "fixed"
+   },
+   "arguments": [
+    "pixel art",
+    "#00ff00",
+    124,
+    "first_last",
+    22,
+    39,
+    true
+   ],
+   "text": "How the reference pictures align with the target video — Picture 1 (from Shot 1) aligns with the 0.00-second mark of the target video; Picture 2 (from Shot 1) aligns with the 5.17-second mark of the target video.\n\nintegrated_multimodal_description: [Shot 1] pixel art, game sprite animation. A static side-view shot frames the full body of the character at constant scale, centred, facing right, in front of one plain, flat, evenly lit bright green (#00ff00) backdrop that fills the whole frame from edge to edge. The camera holds a static shot for the whole video. The character begins in the position and framing established by Picture 1, in its declared pose. The knight climbs. The character performs the whole action freely and fully, with the room in the frame to move: real weight, momentum and contact with the ground, at a natural pace. The movement changes continuously, and over the final second the character settles into the pose, position and composition established by Picture 2, the stand pose, at the end of the shot. The character's identity, outfit, proportions, colours and art style stay identical throughout, and the backdrop stays the same single flat colour from edge to edge in every frame.\n\noverall_soundscape: N/A\n\nnon_diegetic_music: N/A"
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+SpriteTake Studio
+Copyright 2026 Bjorn Le Roux (https://github.com/bjornleroux)
+
+This product includes software from SpriteTake Studio, licensed under the
+Apache License, Version 2.0.
+
+The in-place walking prompt (app/game_workflow.py) uses wording from sprite-gen,
+and the loop cut (app/refine.py) follows its method:
+sprite-gen (https://github.com/aldegad/sprite-gen)
+Copyright 2026 Alex Kim, Apache License, Version 2.0

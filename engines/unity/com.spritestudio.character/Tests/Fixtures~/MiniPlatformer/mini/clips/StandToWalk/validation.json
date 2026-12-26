@@ -1,0 +1,225 @@
+{
+  "schema_version": 1,
+  "status": "draft",
+  "checks": {
+    "calibration": {
+      "status": "unchecked",
+      "reason": "No standing pose measured; calibration provenance: unmeasured; source pixels preserved",
+      "evidence": null
+    },
+    "scale_consistency": {
+      "status": "unchecked",
+      "reason": "Compare explicitly measured standing frames; other poses are never treated as standing height. Review scale drift where measurements are missing.",
+      "evidence": {
+        "measurements": [],
+        "relative_deviations": [],
+        "tolerance": 0.02
+      }
+    },
+    "tracking": {
+      "status": "passed",
+      "reason": "Declared fixed camera.",
+      "evidence": {
+        "status": "passed",
+        "reason": "Declared fixed camera.",
+        "confidence": 1
+      }
+    },
+    "annotations": {
+      "status": "passed",
+      "reason": "Markers map to exported occurrences.",
+      "evidence": []
+    },
+    "clipping": {
+      "status": "passed",
+      "reason": "No visible pixels touch source or logical edges.",
+      "evidence": {
+        "source_edge_frames": [],
+        "logical_edge_frames": []
+      }
+    },
+    "timing": {
+      "status": "passed",
+      "reason": "Output duration equals the trimmed source interval.",
+      "evidence": {
+        "output_duration_seconds": 0.16666666666666666,
+        "source_interval_seconds": 0.16666666666666666,
+        "playback_speed_factor": 1.0,
+        "policy": "preserve_source",
+        "interpolation": "none",
+        "frame_count": 4,
+        "held_repeats": 0
+      }
+    },
+    "anchor": {
+      "status": "passed",
+      "reason": "Pivots come from calibration.anchor or confirmed root landmarks.",
+      "evidence": {
+        "pivot_provenance": [
+          "calibration.anchor"
+        ]
+      }
+    },
+    "contacts": {
+      "status": "unchecked",
+      "reason": "Support intervals evaluated in world coordinates; missing observations remain unchecked.",
+      "evidence": []
+    },
+    "continuity": {
+      "status": "passed",
+      "reason": "Every step is within 1.5x the reference step of 1.0 px.",
+      "evidence": {
+        "largest_step_px": 0.0,
+        "largest_step_metres": 0.0,
+        "largest_step_frames": [
+          0,
+          1
+        ],
+        "limit_px": 1.5,
+        "offending_steps": [],
+        "endpoint_steps": [
+          {
+            "boundary": "out_of_first_frame",
+            "from": 0,
+            "to": 1,
+            "upper_body_px": 0.0,
+            "upper_body_dx_px": 0.0,
+            "upper_body_dy_px": 0.0,
+            "left_foot_px": null,
+            "right_foot_px": null
+          },
+          {
+            "boundary": "into_last_frame",
+            "from": 2,
+            "to": 3,
+            "upper_body_px": 0.0,
+            "upper_body_dx_px": 0.0,
+            "upper_body_dy_px": 0.0,
+            "left_foot_px": null,
+            "right_foot_px": null
+          }
+        ],
+        "reference": {
+          "largest_step_px": 1.0,
+          "provenance": "largest step of the linked clips' exports",
+          "linked": [
+            {
+              "job_id": "a1a1a1a1a1a1",
+              "export_id": "a8321608a6124313",
+              "largest_step_px": 0.0,
+              "unavailable_reason": null
+            },
+            {
+              "job_id": "b2b2b2b2b2b2",
+              "export_id": "81c55a1946e9422b",
+              "largest_step_px": 1.0,
+              "unavailable_reason": null
+            }
+          ]
+        },
+        "advisory_silhouette_changes": [],
+        "advisory_phase_pops": [],
+        "pose_references": [
+          0.0,
+          0.0476190447807312
+        ],
+        "region": "upper"
+      }
+    },
+    "join_motion": {
+      "status": "passed",
+      "reason": "Centre velocity across each join against the neighbouring clip at the same point.",
+      "evidence": {
+        "entry": {
+          "status": "passed",
+          "measured_px_per_second": [
+            0.0,
+            0.0
+          ],
+          "target_px_per_second": [
+            0.0,
+            0.0
+          ],
+          "difference_px_per_second": 0.0,
+          "allowed_px_per_second": 192.0,
+          "neighbour_step_change_px_per_second": 0.0,
+          "target_source": "a1a1a1a1a1a1 step leaving the Stand window"
+        },
+        "exit": {
+          "status": "passed",
+          "measured_px_per_second": [
+            0.0,
+            0.0
+          ],
+          "target_px_per_second": [
+            0.0,
+            0.0
+          ],
+          "difference_px_per_second": 0.0,
+          "allowed_px_per_second": 96.00000000000003,
+          "neighbour_step_change_px_per_second": 11.999999999999998,
+          "target_source": "b2b2b2b2b2b2 step arriving at the WalkContactLeft window"
+        },
+        "region": "upper"
+      }
+    },
+    "pose_graph": {
+      "status": "unchecked",
+      "reason": "Entry, exit and window poses against hubs; interrupt policy for every frame.",
+      "evidence": {
+        "checks": {
+          "entry": {
+            "status": "unchecked",
+            "reason": "Hub Stand has no pose description yet."
+          },
+          "exit": {
+            "status": "unchecked",
+            "reason": "Hub WalkContactLeft has no pose description yet."
+          }
+        },
+        "interrupt_problems": []
+      }
+    },
+    "root_travel": {
+      "status": "unchecked",
+      "reason": "No annotated foot support intervals; root travel unavailable.",
+      "evidence": {
+        "comparisons": [],
+        "complete": false
+      }
+    },
+    "alpha_contamination": {
+      "status": "passed",
+      "reason": "Pixels were not chroma keyed by Sprite Studio; no key-colour fringe to measure.",
+      "evidence": null,
+      "advisory": true
+    },
+    "alpha_holes": {
+      "status": "passed",
+      "reason": "No frame has more enclosed holes than the reference.",
+      "evidence": {
+        "fraction_per_frame": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reference": 0.0,
+        "limit": 0.001,
+        "frames": [],
+        "reference_frames": "clip median"
+      },
+      "advisory": true
+    },
+    "guide_removal": {
+      "status": "passed",
+      "reason": "Inspect guide residue and overlapping contact artwork.",
+      "evidence": null
+    }
+  },
+  "fingerprint": "9f13f61de0f2a3915ee779667b769adb4d70679c5f352e91a28bea7e1f30374e",
+  "advisory_checks": [
+    "alpha_contamination",
+    "alpha_holes"
+  ]
+}

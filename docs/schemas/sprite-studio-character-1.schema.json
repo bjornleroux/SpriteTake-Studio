@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sprite-studio-character/1",
+  "title": "SpriteTake Studio character bundle index (<character>.sscharacter)",
+  "type": "object",
+  "required": ["schema", "character_id", "profile", "units", "coordinates", "fps", "facing", "template", "clips", "gate"],
+  "properties": {
+    "schema": {"const": "sprite-studio-character/1"},
+    "character_id": {"type": "string", "minLength": 1},
+    "profile": {"type": "object", "required": ["id", "revision"],
+                "properties": {"id": {"type": "string"}, "revision": {"type": "integer", "minimum": 1}}},
+    "units": {"type": "object", "required": ["standing_height_px", "pixels_per_unit", "unit"],
+              "properties": {"standing_height_px": {"type": "number", "exclusiveMinimum": 0},
+                             "physical_height_m": {"type": ["number", "null"]},
+                             "pixels_per_unit": {"type": ["number", "null"], "description": "Export pixels per metre; null without a physical height."},
+                             "unit": {"const": "metre"}}},
+    "coordinates": {"type": "object", "description": "Pixel coordinates: origin top-left, y down, export pixels."},
+    "fps": {"type": "number", "exclusiveMinimum": 0},
+    "facing": {"type": "object", "required": ["authored", "mirror", "swap_anatomy"],
+               "properties": {"authored": {"enum": ["left", "right"]}, "mirror": {"enum": ["flip_x", "none"]},
+                              "swap_anatomy": {"type": "boolean"}}},
+    "template": {
+      "type": "object", "required": ["template_id", "default_state", "parameters", "states", "transitions"],
+      "properties": {
+        "template_id": {"type": "string"},
+        "default_state": {"type": "string"},
+        "parameters": {"type": "array", "items": {"type": "object", "required": ["name", "type"],
+                                                    "properties": {"type": {"enum": ["float", "int", "bool", "trigger"]}}}},
+        "states": {"type": "array", "items": {"type": "object", "required": ["name", "kind", "clips"],
+                                                "properties": {"kind": {"enum": ["loop", "one_shot", "hold"]},
+                                                               "clips": {"type": "array", "items": {"type": "string"}, "minItems": 1}}}},
+        "transitions": {"type": "array", "items": {"type": "object", "required": ["from", "to", "kind", "conditions", "clips"],
+                                                     "properties": {"kind": {"enum": ["gait_change", "trigger", "auto", "exit_time"]},
+                                                                    "interrupt": {"enum": ["committed", "wait_for_window", "cancel_anywhere", null]}}}}
+      }
+    },
+    "clips": {"type": "array", "items": {"type": "object", "required": ["name", "kind", "path", "sha256"],
+                                          "properties": {"kind": {"enum": ["loop", "one_shot", "hold", "gait_change"]},
+                                                         "side": {"enum": ["left", "right", null]},
+                                                         "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}}}},
+    "gate": {"type": "object", "required": ["status", "blocking"],
+             "properties": {"status": {"enum": ["validated", "draft"]},
+                            "blocking": {"type": "array", "items": {"type": "object", "required": ["clip", "reason"]}}}}
+  }
+}

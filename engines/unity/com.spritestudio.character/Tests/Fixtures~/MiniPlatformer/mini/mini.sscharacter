@@ -1,0 +1,456 @@
+{
+  "schema": "sprite-studio-character/1",
+  "character_id": "mini",
+  "profile": {
+    "id": "mini",
+    "revision": 2
+  },
+  "units": {
+    "standing_height_px": 40.0,
+    "physical_height_m": 1.0,
+    "pixels_per_unit": 40.0,
+    "unit": "metre"
+  },
+  "coordinates": {
+    "origin": "top_left",
+    "x": "right",
+    "y": "down",
+    "landmarks": "pixel_edges",
+    "units": "export_pixels",
+    "output_indices": "zero_based",
+    "transforms": "translation_only"
+  },
+  "fps": 24.0,
+  "facing": {
+    "authored": "right",
+    "mirror": "flip_x",
+    "swap_anatomy": true
+  },
+  "template": {
+    "template_id": "mini_platformer",
+    "hash": "b1de4863e44afe1a",
+    "default_state": "Idle",
+    "parameters": [
+      {
+        "name": "speed",
+        "type": "float",
+        "unit": "m/s",
+        "description": ""
+      },
+      {
+        "name": "grounded",
+        "type": "bool",
+        "unit": null,
+        "description": ""
+      },
+      {
+        "name": "vSpeed",
+        "type": "float",
+        "unit": null,
+        "description": ""
+      },
+      {
+        "name": "jump",
+        "type": "trigger",
+        "unit": null,
+        "description": ""
+      }
+    ],
+    "states": [
+      {
+        "name": "Idle",
+        "kind": "loop",
+        "clips": [
+          "Idle"
+        ],
+        "motion_policy": "preserve",
+        "interrupt": null,
+        "speed_range": null,
+        "variants": null
+      },
+      {
+        "name": "Walk",
+        "kind": "loop",
+        "clips": [
+          "Walk"
+        ],
+        "motion_policy": "preserve",
+        "interrupt": null,
+        "speed_range": [
+          0.1,
+          1.6
+        ],
+        "variants": null
+      },
+      {
+        "name": "Jump",
+        "kind": "one_shot",
+        "clips": [
+          "Jump"
+        ],
+        "motion_policy": "preserve",
+        "interrupt": "committed",
+        "speed_range": null,
+        "variants": null
+      },
+      {
+        "name": "Fall",
+        "kind": "hold",
+        "clips": [
+          "Fall"
+        ],
+        "motion_policy": "preserve",
+        "interrupt": null,
+        "speed_range": null,
+        "variants": null
+      },
+      {
+        "name": "Land",
+        "kind": "one_shot",
+        "clips": [
+          "Land"
+        ],
+        "motion_policy": "preserve",
+        "interrupt": "cancel_anywhere",
+        "speed_range": null,
+        "variants": null
+      }
+    ],
+    "transitions": [
+      {
+        "from": "Idle",
+        "to": "Walk",
+        "kind": "gait_change",
+        "interrupt": "wait_for_window",
+        "conditions": [
+          {
+            "parameter": "speed",
+            "op": ">",
+            "value": 0.1
+          }
+        ],
+        "clips": [
+          "StandToWalk"
+        ]
+      },
+      {
+        "from": "Walk",
+        "to": "Idle",
+        "kind": "auto",
+        "interrupt": null,
+        "conditions": [
+          {
+            "parameter": "speed",
+            "op": "<",
+            "value": 0.1
+          }
+        ],
+        "clips": []
+      },
+      {
+        "from": "Idle",
+        "to": "Jump",
+        "kind": "trigger",
+        "interrupt": null,
+        "conditions": [
+          {
+            "parameter": "jump",
+            "op": null,
+            "value": null
+          },
+          {
+            "parameter": "grounded",
+            "op": "==",
+            "value": true
+          }
+        ],
+        "clips": []
+      },
+      {
+        "from": "Jump",
+        "to": "Fall",
+        "kind": "auto",
+        "interrupt": null,
+        "conditions": [
+          {
+            "parameter": "vSpeed",
+            "op": "<",
+            "value": 0.0
+          }
+        ],
+        "clips": []
+      },
+      {
+        "from": "Fall",
+        "to": "Land",
+        "kind": "auto",
+        "interrupt": null,
+        "conditions": [
+          {
+            "parameter": "grounded",
+            "op": "==",
+            "value": true
+          }
+        ],
+        "clips": []
+      },
+      {
+        "from": "Land",
+        "to": "Idle",
+        "kind": "exit_time",
+        "interrupt": null,
+        "conditions": [],
+        "clips": []
+      }
+    ],
+    "events": {
+      "footstep": {
+        "detector": "contacts",
+        "anatomy": null,
+        "fallback": null,
+        "description": ""
+      },
+      "takeoff": {
+        "detector": "airborne",
+        "anatomy": null,
+        "fallback": null,
+        "description": ""
+      },
+      "landing": {
+        "detector": "airborne",
+        "anatomy": null,
+        "fallback": null,
+        "description": ""
+      }
+    }
+  },
+  "clips": [
+    {
+      "name": "Idle",
+      "state": "Idle",
+      "transition": null,
+      "kind": "loop",
+      "side": null,
+      "path": "clips/Idle/clip.json",
+      "sha256": "871b3a70510fd0af23d186444ac4d44b9c14e1772d53d6e0e243607a9b9177c6",
+      "pages": [
+        "5205aa664c346df78ac7054b2b22094799d4863f6c13d1533fc4f1c4b69951b3"
+      ]
+    },
+    {
+      "name": "Walk",
+      "state": "Walk",
+      "transition": null,
+      "kind": "loop",
+      "side": null,
+      "path": "clips/Walk/clip.json",
+      "sha256": "6dd0dcbf5e67b2dcc334c11f13091e0f859291fd3daf79ad4f1a7bab2399bb79",
+      "pages": [
+        "ade32228573b5dbc5c1da62d2636097c731bcd0b4278adbcf78765dee25ebae5"
+      ]
+    },
+    {
+      "name": "Jump",
+      "state": "Jump",
+      "transition": null,
+      "kind": "one_shot",
+      "side": null,
+      "path": "clips/Jump/clip.json",
+      "sha256": "1a2d56e881ec69cdab03da824521e86fcb214595ecbf7aad9368aa341742bd8a",
+      "pages": [
+        "fb84acaf72bcd95479218dc33578f365f5658c7cf50f1e1c99f8b34c59b1b46e"
+      ]
+    },
+    {
+      "name": "Fall",
+      "state": "Fall",
+      "transition": null,
+      "kind": "hold",
+      "side": null,
+      "path": "clips/Fall/clip.json",
+      "sha256": "5ae978b8ba6953decb0109357e761c038373458720c4457e093a87873f76b508",
+      "pages": [
+        "2bc88d869fd2065e7c81c8f56c3e52bd577bf9db21a3877ef7c5886326df065a"
+      ]
+    },
+    {
+      "name": "Land",
+      "state": "Land",
+      "transition": null,
+      "kind": "one_shot",
+      "side": null,
+      "path": "clips/Land/clip.json",
+      "sha256": "4c9a218eb3f276b6214d23c40ea6359e1c9aee5fb8aa97f3a0e115026f420b0c",
+      "pages": [
+        "668e442fc6c06b45e2ec1df5ded23d20fb86047a91ffb6a6b3143449b689210d"
+      ]
+    },
+    {
+      "name": "StandToWalk",
+      "state": null,
+      "transition": "StandToWalk",
+      "kind": "gait_change",
+      "side": null,
+      "path": "clips/StandToWalk/clip.json",
+      "sha256": "3b619b8f1c0826a5c86641b6d82ef0f4e90608b181bccd0bdfc0460417ddb938",
+      "pages": [
+        "c39c3227086151598939816581c4b231be4c92071663d647ba94b87caa19f752"
+      ]
+    }
+  ],
+  "graph": {
+    "coverage": {
+      "missing_edges": [],
+      "clips_without_hubs": [],
+      "hubs_that_cannot_be_left": [
+        "Walk"
+      ],
+      "hubs_that_cannot_be_reached": [],
+      "gait_exit_variants": [],
+      "level": "hub groups (left/right contacts of one gait form one group)"
+    },
+    "controller": {
+      "template_id": "mini_platformer",
+      "template_hash": "b1de4863e44afe1a",
+      "states": [
+        {
+          "state": "Idle",
+          "clip": "Idle",
+          "kind": "loop",
+          "present": true,
+          "delivered": {
+            "clip": "Idle",
+            "source": "sprite_studio",
+            "job_id": "a1a1a1a1a1a1",
+            "validation_status": "draft"
+          },
+          "required_events": []
+        },
+        {
+          "state": "Walk",
+          "clip": "Walk",
+          "kind": "loop",
+          "present": true,
+          "delivered": {
+            "clip": "Walk",
+            "source": "sprite_studio",
+            "job_id": "b2b2b2b2b2b2",
+            "validation_status": "draft"
+          },
+          "required_events": [
+            "footstep"
+          ]
+        },
+        {
+          "state": "Jump",
+          "clip": "Jump",
+          "kind": "one_shot",
+          "present": true,
+          "delivered": {
+            "clip": "Jump",
+            "source": "sprite_studio",
+            "job_id": "d4d4d4d4d4d4",
+            "validation_status": "draft"
+          },
+          "required_events": [
+            "takeoff"
+          ]
+        },
+        {
+          "state": "Fall",
+          "clip": "Fall",
+          "kind": "hold",
+          "present": true,
+          "delivered": {
+            "clip": "Fall",
+            "source": "sprite_studio",
+            "job_id": "e5e5e5e5e5e5",
+            "validation_status": "draft"
+          },
+          "required_events": []
+        },
+        {
+          "state": "Land",
+          "clip": "Land",
+          "kind": "one_shot",
+          "present": true,
+          "delivered": {
+            "clip": "Land",
+            "source": "sprite_studio",
+            "job_id": "f6f6f6f6f6f6",
+            "validation_status": "draft"
+          },
+          "required_events": [
+            "landing"
+          ]
+        }
+      ],
+      "gait_changes": [
+        {
+          "transition": "StandToWalk",
+          "clip": "StandToWalk",
+          "from": "Stand",
+          "to": "Walk",
+          "side": null,
+          "present": true,
+          "delivered": {
+            "clip": "StandToWalk",
+            "source": "sprite_studio",
+            "job_id": "c3c3c3c3c3c3",
+            "validation_status": "draft"
+          }
+        }
+      ],
+      "missing_clips": [],
+      "unvalidated_clips": [
+        "Idle",
+        "Walk",
+        "Jump",
+        "Fall",
+        "Land",
+        "StandToWalk"
+      ],
+      "complete": false
+    }
+  },
+  "gate": {
+    "status": "draft",
+    "blocking": [
+      {
+        "clip": "Idle",
+        "reason": "validation draft",
+        "job_id": "a1a1a1a1a1a1"
+      },
+      {
+        "clip": "Walk",
+        "reason": "validation draft",
+        "job_id": "b2b2b2b2b2b2"
+      },
+      {
+        "clip": "Jump",
+        "reason": "validation draft",
+        "job_id": "d4d4d4d4d4d4"
+      },
+      {
+        "clip": "Fall",
+        "reason": "validation draft",
+        "job_id": "e5e5e5e5e5e5"
+      },
+      {
+        "clip": "Land",
+        "reason": "validation draft",
+        "job_id": "f6f6f6f6f6f6"
+      },
+      {
+        "clip": "StandToWalk",
+        "reason": "validation draft",
+        "job_id": "c3c3c3c3c3c3"
+      }
+    ],
+    "overridden": {}
+  },
+  "provenance": {
+    "created_at": "2026-10-29T21:56:32.784204+00:00",
+    "writer": "Sprite Studio character_bundle"
+  }
+}

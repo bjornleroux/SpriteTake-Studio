@@ -1,0 +1,5 @@
+SpriteTake Studio Character, a package for Unity
+Copyright 2026 Bjorn Le Roux (https://github.com/bjornleroux)
+
+This product includes software from SpriteTake Studio, licensed under the
+Apache License, Version 2.0.

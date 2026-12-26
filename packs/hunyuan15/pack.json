@@ -1,0 +1,151 @@
+{
+  "format": 1,
+  "id": "hunyuan15",
+  "name": "HunyuanVideo 1.5",
+  "maker": "Tencent",
+  "engine": "workflow",
+  "summary": "Animates your image. Uses the 480p fast version.",
+  "memory_gb": 24,
+  "comfyui_min": "0.48.0",
+  "render": {
+    "size": 640,
+    "fps": 24,
+    "lengths": [
+      49,
+      73,
+      97,
+      121
+    ]
+  },
+  "prompt_style": "plain",
+  "licences": {
+    "hunyuan": {
+      "name": "Tencent Hunyuan Community License (HunyuanVideo 1.5)",
+      "url": "https://huggingface.co/tencent/HunyuanVideo-1.5/blob/main/LICENSE",
+      "commercial": "conditions",
+      "summary": "Commercial use is allowed, but not in the EU, the UK or South Korea, and clips may not be used or shown there either. Say publicly that the art is machine-made. If you offer others a product or service that uses the model, name yourself as its provider and say that Tencent is not connected with it."
+    },
+    "qwen_vl": {
+      "name": "Apache License 2.0 (Qwen2.5-VL)",
+      "url": "https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct",
+      "summary": "Free to use, including in commercial games, in every country.",
+      "commercial": "yes"
+    },
+    "glyph": {
+      "name": "ByT5 with Glyph-ByT5 weights",
+      "url": "https://github.com/AIGText/Glyph-ByT5",
+      "commercial": "unknown",
+      "summary": "Google's ByT5 and the Glyph-ByT5 code are free to use. The Glyph weights in this file were published without clear terms of their own."
+    },
+    "apache": {
+      "name": "Apache License 2.0",
+      "url": "https://www.apache.org/licenses/LICENSE-2.0",
+      "summary": "Free to use, including in commercial games, in every country.",
+      "commercial": "yes"
+    }
+  },
+  "files": [
+    {
+      "key": "model",
+      "name": "hunyuanvideo1.5_480p_i2v_step_distilled_fp8_scaled.safetensors",
+      "folder": "diffusion_models",
+      "url": "https://huggingface.co/Comfy-Org/Hunyuan-Video-1.5/resolve/1405a2b738c29b890cf6d03fc038d8d3e92eeed7/split_files/diffusion_models/hunyuanvideo1.5_480p_i2v_step_distilled_fp8_scaled.safetensors",
+      "size": 8335127098,
+      "sha256": "302636263ad01e2659a18b78e96e95f44433b92def7cae1dab29b5105eeb63b1",
+      "licence": "hunyuan",
+      "alternatives": [
+        "hunyuanvideo1.5_480p_i2v_step_distilled_fp16.safetensors"
+      ]
+    },
+    {
+      "key": "text_encoder",
+      "name": "qwen_2.5_vl_7b_fp8_scaled.safetensors",
+      "folder": "text_encoders",
+      "url": "https://huggingface.co/Comfy-Org/Hunyuan-Video-1.5/resolve/1405a2b738c29b890cf6d03fc038d8d3e92eeed7/split_files/text_encoders/qwen_2.5_vl_7b_fp8_scaled.safetensors",
+      "size": 9384670680,
+      "sha256": "cb5636d852a0ea6a9075ab1bef496c0db7aef13c02350571e388aea959c5c0b4",
+      "licence": "qwen_vl",
+      "alternatives": [
+        "qwen_2.5_vl_7b.safetensors"
+      ]
+    },
+    {
+      "key": "glyph_encoder",
+      "name": "byt5_small_glyphxl_fp16.safetensors",
+      "folder": "text_encoders",
+      "url": "https://huggingface.co/Comfy-Org/Hunyuan-Video-1.5/resolve/1405a2b738c29b890cf6d03fc038d8d3e92eeed7/split_files/text_encoders/byt5_small_glyphxl_fp16.safetensors",
+      "size": 438643184,
+      "sha256": "516910bb4c9b225370290e40585d1b0e6c8cd3583690f7eec2f7fb593990fb48",
+      "licence": "glyph"
+    },
+    {
+      "key": "image_encoder",
+      "name": "sigclip_vision_patch14_384.safetensors",
+      "folder": "clip_vision",
+      "url": "https://huggingface.co/Comfy-Org/sigclip_vision_384/resolve/5421dab31229df19801c8e3af446b5a8bc71a3bc/sigclip_vision_patch14_384.safetensors",
+      "size": 856505640,
+      "sha256": "1fee501deabac72f0ed17610307d7131e3e9d1e838d0363aa3c2b97a6e03fb33",
+      "licence": "apache"
+    },
+    {
+      "key": "vae",
+      "name": "hunyuanvideo15_vae_fp16.safetensors",
+      "folder": "vae",
+      "url": "https://huggingface.co/Comfy-Org/Hunyuan-Video-1.5/resolve/1405a2b738c29b890cf6d03fc038d8d3e92eeed7/split_files/vae/hunyuanvideo15_vae_fp16.safetensors",
+      "size": 2521292758,
+      "sha256": "e7c3091949c27e2d55ae6d5df917b99dadfebbf308e5a50d0ade0d16c90297ae",
+      "licence": "hunyuan"
+    }
+  ],
+  "modes": {
+    "first_frame": {
+      "label": "First frame",
+      "files": [
+        "model",
+        "text_encoder",
+        "glyph_encoder",
+        "image_encoder",
+        "vae"
+      ],
+      "graph": "first_frame.json",
+      "inputs": {
+        "image": [
+          [
+            "image",
+            "image"
+          ]
+        ],
+        "prompt": [
+          [
+            "prompt",
+            "text"
+          ]
+        ],
+        "seed": [
+          [
+            "noise",
+            "noise_seed"
+          ]
+        ],
+        "frames": [
+          [
+            "start",
+            "length"
+          ]
+        ],
+        "width": [
+          [
+            "start",
+            "width"
+          ]
+        ],
+        "height": [
+          [
+            "start",
+            "height"
+          ]
+        ]
+      }
+    }
+  }
+}

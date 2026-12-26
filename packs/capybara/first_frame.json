@@ -1,0 +1,214 @@
+{
+ "model": {
+  "class_type": "UNETLoader",
+  "inputs": {
+   "unet_name": "capybara_v0.1.safetensors",
+   "weight_dtype": "default"
+  }
+ },
+ "shift": {
+  "class_type": "ModelSamplingSD3",
+  "inputs": {
+   "model": [
+    "model",
+    0
+   ],
+   "shift": 7.0
+  }
+ },
+ "clip": {
+  "class_type": "DualCLIPLoader",
+  "inputs": {
+   "clip_name1": "qwen_2.5_vl_7b.safetensors",
+   "clip_name2": "byt5_small_glyphxl_fp16.safetensors",
+   "type": "hunyuan_video_15",
+   "device": "default"
+  }
+ },
+ "vae": {
+  "class_type": "VAELoader",
+  "inputs": {
+   "vae_name": "hunyuanvideo15_vae_fp16.safetensors"
+  }
+ },
+ "vision": {
+  "class_type": "CLIPVisionLoader",
+  "inputs": {
+   "clip_name": "sigclip_vision_patch14_384.safetensors"
+  }
+ },
+ "image": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": ""
+  }
+ },
+ "prompt": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "text": "",
+   "clip": [
+    "clip",
+    0
+   ]
+  }
+ },
+ "negative": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "text": "blurry, low quality, distorted, ugly, watermark, text",
+   "clip": [
+    "clip",
+    0
+   ]
+  }
+ },
+ "look": {
+  "class_type": "CLIPVisionEncode",
+  "inputs": {
+   "clip_vision": [
+    "vision",
+    0
+   ],
+   "image": [
+    "image",
+    0
+   ],
+   "crop": "center"
+  }
+ },
+ "start": {
+  "class_type": "HunyuanVideo15ImageToVideo",
+  "inputs": {
+   "positive": [
+    "prompt",
+    0
+   ],
+   "negative": [
+    "negative",
+    0
+   ],
+   "vae": [
+    "vae",
+    0
+   ],
+   "width": 640,
+   "height": 640,
+   "length": 81,
+   "batch_size": 1,
+   "start_image": [
+    "image",
+    0
+   ],
+   "clip_vision_output": [
+    "look",
+    0
+   ]
+  }
+ },
+ "noise": {
+  "class_type": "RandomNoise",
+  "inputs": {
+   "noise_seed": 0
+  }
+ },
+ "sampler": {
+  "class_type": "KSamplerSelect",
+  "inputs": {
+   "sampler_name": "euler"
+  }
+ },
+ "steps": {
+  "class_type": "BasicScheduler",
+  "inputs": {
+   "model": [
+    "model",
+    0
+   ],
+   "scheduler": "simple",
+   "steps": 20,
+   "denoise": 1.0
+  }
+ },
+ "guide": {
+  "class_type": "CFGGuider",
+  "inputs": {
+   "model": [
+    "shift",
+    0
+   ],
+   "positive": [
+    "start",
+    0
+   ],
+   "negative": [
+    "start",
+    1
+   ],
+   "cfg": 6.0
+  }
+ },
+ "sample": {
+  "class_type": "SamplerCustomAdvanced",
+  "inputs": {
+   "noise": [
+    "noise",
+    0
+   ],
+   "guider": [
+    "guide",
+    0
+   ],
+   "sampler": [
+    "sampler",
+    0
+   ],
+   "sigmas": [
+    "steps",
+    0
+   ],
+   "latent_image": [
+    "start",
+    2
+   ]
+  }
+ },
+ "decode": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "sample",
+    0
+   ],
+   "vae": [
+    "vae",
+    0
+   ]
+  }
+ },
+ "video": {
+  "class_type": "CreateVideo",
+  "inputs": {
+   "images": [
+    "decode",
+    0
+   ],
+   "fps": 24.0
+  }
+ },
+ "save": {
+  "class_type": "SaveVideo",
+  "inputs": {
+   "video": [
+    "video",
+    0
+   ],
+   "filename_prefix": "SpriteStudio",
+   "format": "mp4",
+   "codec": "h264",
+   "format.codec": "h264",
+   "format.codec.encoding": "re-encode",
+   "format.codec.encoding.crf": 16.0
+  }
+ }
+}

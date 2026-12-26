@@ -1,0 +1,16 @@
+{
+  "description": "Anything that does not walk: a ship, a chest, a coin, an effect. No hubs, required transitions or contacts. Add character_id, profile_id and standing_height (the object's height in export pixels).",
+  "visual_style": "pixel art",
+  "physical_height_metres": null,
+  "scale_tolerance": 0.02,
+  "contact_tolerance": 2,
+  "pose_tolerance": 4,
+  "continuity_factor": 1.5,
+  "speed_tolerance": 0.05,
+  "targets": {
+    "fps": 24
+  },
+  "hubs": [],
+  "required_edges": [],
+  "uniform_sheet_path": "art-source/{character_id}/{character_id}_{clip_name}.png"
+}

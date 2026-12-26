@@ -1,0 +1,2 @@
+"""SpriteTake Studio application package."""
+

@@ -1,0 +1,280 @@
+{
+  "format": 1,
+  "id": "fasth3",
+  "name": "FastH3",
+  "maker": "FastVideo",
+  "engine": "workflow",
+  "summary": "A faster eight-step version of MiniMax H3. Uses your image as a reference, a first frame, or both ends, and can follow a motion clip.",
+  "comfyui_min": "0.48.0",
+  "render": {
+    "size": 768,
+    "fps": 24,
+    "lengths": [
+      124,
+      192
+    ]
+  },
+  "prompt_style": "h3",
+  "licences": {
+    "minimax_h3": {
+      "name": "MiniMax H3 Community License",
+      "url": "https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/LICENSE",
+      "commercial": "conditions",
+      "summary": "The free licence does not cover using the model, or what you make with it, in the US, UK, EU or South Korea, not even for a hobby; apply to MiniMax for those. Elsewhere commercial use is free until your business sells over 20 million US dollars a year. Commercial products must show the name MiniMax H3, and anything you publish must say it is AI-made."
+    }
+  },
+  "files": [
+    {
+      "key": "model",
+      "name": "fastvideo_fasth3_8step_v2_pruned_int8_convrot.safetensors",
+      "folder": "diffusion_models",
+      "url": "https://huggingface.co/FastVideo/FastVideo-FastH3-Comfy/resolve/5ede997751425f6c397cd8665c02a51ffd9d32c1/diffusion_models/fastvideo_fasth3_8step_v2_pruned_int8_convrot.safetensors",
+      "size": 22128378696,
+      "sha256": "0922785978dc9bfe1adf27d8b291b0ca763f9f165f882e6cb297c72fbb6deda8",
+      "licence": "minimax_h3"
+    },
+    {
+      "key": "reference_model",
+      "name": "fasth3_omniref_8step_pruned_int8_convrot.safetensors",
+      "folder": "diffusion_models",
+      "url": "https://huggingface.co/FastVideo/FastH3-Omni-Comfy/resolve/82eff2a6eee6c962846879f4bab52610a4df24d3/diffusion_models/fasth3_omniref_8step_pruned_int8_convrot.safetensors",
+      "size": 22213723064,
+      "sha256": "851b2dc9670ed864b7f1e951ac9da047d83b1c04ded9bfcc1a9e5bba0ee33f80",
+      "licence": "minimax_h3"
+    },
+    {
+      "key": "text_encoder",
+      "name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+      "folder": "text_encoders",
+      "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/7361244d1a5a44bb6d1b3e72b9b2fe3d7bba968e/text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+      "size": 15687142551,
+      "sha256": "35a88d51044231fe332301d7a62aa81e3f2cba62febeb446e2c1e3e0ef76f2c6",
+      "licence": "minimax_h3"
+    },
+    {
+      "key": "video_vae",
+      "name": "minimax_h3_video_vae_int8_convrot.safetensors",
+      "folder": "vae",
+      "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/7361244d1a5a44bb6d1b3e72b9b2fe3d7bba968e/vae/minimax_h3_video_vae_int8_convrot.safetensors",
+      "size": 2811065184,
+      "sha256": "52a2c8c73583c86e4f41cdcce3a6ad0ea562987bc0bf3d60a0cef5f5c8e60c0e",
+      "licence": "minimax_h3",
+      "alternatives": [
+        "minimax_h3_video_vae_fp16.safetensors"
+      ]
+    },
+    {
+      "key": "audio_vae",
+      "name": "minimax_h3_audio_vae_fp32.safetensors",
+      "folder": "vae",
+      "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/7361244d1a5a44bb6d1b3e72b9b2fe3d7bba968e/vae/minimax_h3_audio_vae_fp32.safetensors",
+      "size": 605254808,
+      "sha256": "8e505d95dd1561d47abd43d4238fd40d9bb1ae9e147ed0a4cba778d76ae4db48",
+      "licence": "minimax_h3"
+    }
+  ],
+  "modes": {
+    "reference": {
+      "label": "Reference image",
+      "files": [
+        "reference_model",
+        "text_encoder",
+        "video_vae",
+        "audio_vae"
+      ],
+      "graph": "reference.json",
+      "inputs": {
+        "image": [
+          [
+            "image",
+            "image"
+          ]
+        ],
+        "prompt": [
+          [
+            "start",
+            "prompt"
+          ]
+        ],
+        "seed": [
+          [
+            "noise",
+            "noise_seed"
+          ]
+        ],
+        "frames": [
+          [
+            "start",
+            "length"
+          ]
+        ],
+        "width": [
+          [
+            "start",
+            "width"
+          ]
+        ],
+        "height": [
+          [
+            "start",
+            "height"
+          ]
+        ]
+      }
+    },
+    "first_frame": {
+      "label": "First frame",
+      "files": [
+        "model",
+        "text_encoder",
+        "video_vae"
+      ],
+      "graph": "first_frame.json",
+      "inputs": {
+        "image": [
+          [
+            "image",
+            "image"
+          ]
+        ],
+        "prompt": [
+          [
+            "start",
+            "prompt"
+          ]
+        ],
+        "seed": [
+          [
+            "noise",
+            "noise_seed"
+          ]
+        ],
+        "frames": [
+          [
+            "start",
+            "length"
+          ]
+        ],
+        "width": [
+          [
+            "start",
+            "width"
+          ]
+        ],
+        "height": [
+          [
+            "start",
+            "height"
+          ]
+        ]
+      }
+    },
+    "first_last": {
+      "label": "First and last frame",
+      "files": [
+        "model",
+        "text_encoder",
+        "video_vae"
+      ],
+      "graph": "first_last.json",
+      "inputs": {
+        "image": [
+          [
+            "image",
+            "image"
+          ]
+        ],
+        "prompt": [
+          [
+            "start",
+            "prompt"
+          ]
+        ],
+        "seed": [
+          [
+            "noise",
+            "noise_seed"
+          ]
+        ],
+        "frames": [
+          [
+            "start",
+            "length"
+          ]
+        ],
+        "width": [
+          [
+            "start",
+            "width"
+          ]
+        ],
+        "height": [
+          [
+            "start",
+            "height"
+          ]
+        ],
+        "last_image": [
+          [
+            "last",
+            "image"
+          ]
+        ]
+      }
+    },
+    "guided": {
+      "label": "Follow a motion clip",
+      "files": [
+        "reference_model",
+        "text_encoder",
+        "video_vae",
+        "audio_vae"
+      ],
+      "graph": "guided.json",
+      "inputs": {
+        "image": [
+          [
+            "image",
+            "image"
+          ]
+        ],
+        "prompt": [
+          [
+            "start",
+            "prompt"
+          ]
+        ],
+        "seed": [
+          [
+            "noise",
+            "noise_seed"
+          ]
+        ],
+        "frames": [
+          [
+            "start",
+            "length"
+          ]
+        ],
+        "width": [
+          [
+            "start",
+            "width"
+          ]
+        ],
+        "height": [
+          [
+            "start",
+            "height"
+          ]
+        ],
+        "motion_video": [
+          [
+            "clip_file",
+            "file"
+          ]
+        ]
+      }
+    }
+  }
+}
