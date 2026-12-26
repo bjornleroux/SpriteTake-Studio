@@ -1,0 +1,163 @@
+{
+  "format": 1,
+  "id": "ltx23",
+  "name": "LTX 2.3",
+  "maker": "Lightricks",
+  "engine": "workflow",
+  "summary": "Animates your image, and can end on a second image.",
+  "memory_gb": 24,
+  "comfyui_min": "0.48.0",
+  "render": {
+    "size": 768,
+    "fps": 24,
+    "lengths": [
+      49,
+      73,
+      97,
+      121
+    ]
+  },
+  "prompt_style": "plain",
+  "licences": {
+    "ltx": {
+      "name": "LTX-2 Community License",
+      "url": "https://github.com/Lightricks/LTX-2/blob/main/LICENSE-2",
+      "commercial": "conditions",
+      "summary": "Free to use, including in commercial games, for people and companies that earn less than $10 million a year. Larger companies need a paid licence."
+    },
+    "gemma": {
+      "name": "Gemma Terms of Use",
+      "url": "https://ai.google.dev/gemma/terms",
+      "commercial": "conditions",
+      "summary": "Google's text model, which reads your prompt. Commercial use is allowed; the terms list uses that are not."
+    }
+  },
+  "files": [
+    {
+      "key": "model",
+      "name": "ltx-2.3-22b-distilled-fp8.safetensors",
+      "folder": "checkpoints",
+      "url": "https://huggingface.co/Lightricks/LTX-2.3-fp8/resolve/91eda216f820e5ecb3d17dc9fe3b7cdaf56b587d/ltx-2.3-22b-distilled-fp8.safetensors",
+      "size": 29531884062,
+      "sha256": "d9646b6f2d5c42d337b23671634c43bfeece6989644f51b4a3aa088465ccd3b2",
+      "licence": "ltx"
+    },
+    {
+      "key": "text_encoder",
+      "name": "gemma_3_12B_it_fp4_mixed.safetensors",
+      "folder": "text_encoders",
+      "url": "https://huggingface.co/Comfy-Org/ltx-2/resolve/ccde4ba417d7900669fd56dd292a883cee11ff37/split_files/text_encoders/gemma_3_12B_it_fp4_mixed.safetensors",
+      "size": 9447702218,
+      "sha256": "aaca463d11e6d8d2a4bdb0d6299214c15ef78a3f73e0ef8113d5a9d0219b3f6d",
+      "licence": "gemma"
+    }
+  ],
+  "modes": {
+    "first_frame": {
+      "label": "First frame",
+      "files": [
+        "model",
+        "text_encoder"
+      ],
+      "graph": "first_frame.json",
+      "inputs": {
+        "image": [
+          [
+            "image",
+            "image"
+          ]
+        ],
+        "prompt": [
+          [
+            "prompt",
+            "text"
+          ]
+        ],
+        "seed": [
+          [
+            "noise",
+            "noise_seed"
+          ]
+        ],
+        "frames": [
+          [
+            "latent",
+            "length"
+          ],
+          [
+            "sound",
+            "frames_number"
+          ]
+        ],
+        "width": [
+          [
+            "latent",
+            "width"
+          ]
+        ],
+        "height": [
+          [
+            "latent",
+            "height"
+          ]
+        ]
+      }
+    },
+    "first_last": {
+      "label": "First and last frame",
+      "files": [
+        "model",
+        "text_encoder"
+      ],
+      "graph": "first_last.json",
+      "inputs": {
+        "image": [
+          [
+            "image",
+            "image"
+          ]
+        ],
+        "prompt": [
+          [
+            "prompt",
+            "text"
+          ]
+        ],
+        "seed": [
+          [
+            "noise",
+            "noise_seed"
+          ]
+        ],
+        "frames": [
+          [
+            "latent",
+            "length"
+          ],
+          [
+            "sound",
+            "frames_number"
+          ]
+        ],
+        "width": [
+          [
+            "latent",
+            "width"
+          ]
+        ],
+        "height": [
+          [
+            "latent",
+            "height"
+          ]
+        ],
+        "last_image": [
+          [
+            "last",
+            "image"
+          ]
+        ]
+      }
+    }
+  }
+}

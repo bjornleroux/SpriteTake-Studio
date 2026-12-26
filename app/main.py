@@ -147,8 +147,8 @@ def _job_payload(job_id: str, source_info, export_info) -> dict:
 
 
 def _label_stored_model(generation: dict) -> None:
-    """Jobs rendered before MiniMax H3 was added recorded no model: they are LTX 2.3 renders.
-    LTX can no longer render, but its stored jobs still open, re-key, cut and export."""
+    """Jobs rendered before MiniMax H3 was added recorded no model: they are LTX 2.3 renders,
+    and carry the id of today's LTX 2.3 pack."""
     if generation and "video_model" not in generation:
         generation["video_model"] = generation.get("provider") or "ltx23"  # transitions record a provider
         if generation["video_model"] == "ltx23":

@@ -1,0 +1,179 @@
+{
+  "format": 1,
+  "id": "ltx25",
+  "name": "LTX 2.5",
+  "maker": "Lightricks",
+  "engine": "workflow",
+  "summary": "Animates your image, and can end on a second image. Downloading it needs a free Hugging Face account.",
+  "memory_gb": 24,
+  "comfyui_min": "0.48.0",
+  "render": {
+    "size": 768,
+    "fps": 24,
+    "lengths": [
+      49,
+      73,
+      97,
+      121
+    ]
+  },
+  "prompt_style": "plain",
+  "licences": {
+    "ltx": {
+      "name": "LTX-2.x Community License",
+      "url": "https://github.com/Lightricks/LTX-2/blob/main/LICENSE-2_x",
+      "commercial": "conditions",
+      "summary": "Free to use, including in commercial games, for people and companies that earn less than $10 million a year. Larger companies need a paid licence. You may not remove hidden marks that show a clip was made by AI, and you must follow the laws on labelling AI content where you publish."
+    }
+  },
+  "files": [
+    {
+      "key": "model",
+      "name": "ltx-2.5-22b-distilled-transformer-comfy-int8-convrot.safetensors",
+      "folder": "diffusion_models",
+      "url": "https://huggingface.co/Lightricks/LTX-2.5/resolve/69ecadd4932572caf956135d41cbcdbd697aa442/diffusion_models/ltx-2.5-22b-distilled-transformer-comfy-int8-convrot.safetensors",
+      "size": 21504034224,
+      "sha256": "c4279eeff115cbeaca494bd2183e7d768c38fe85a184dc6afbb7159157c44334",
+      "licence": "ltx"
+    },
+    {
+      "key": "text_encoder",
+      "name": "gemma4-12b-with-proj-ltx-2.5-comfy-int8-convrot.safetensors",
+      "folder": "text_encoders",
+      "url": "https://huggingface.co/Lightricks/LTX-2.5/resolve/69ecadd4932572caf956135d41cbcdbd697aa442/text_encoders/gemma4-12b-with-proj-ltx-2.5-comfy-int8-convrot.safetensors",
+      "size": 15372969374,
+      "sha256": "6ce688a0aa98a5fa36a9f1e6c3f42152a498cc2b53ee8c15674c64244f91487f",
+      "licence": "ltx"
+    },
+    {
+      "key": "vae",
+      "name": "ltx-2.5-video-vae-bf16.safetensors",
+      "folder": "vae",
+      "url": "https://huggingface.co/Lightricks/LTX-2.5/resolve/69ecadd4932572caf956135d41cbcdbd697aa442/vae/ltx-2.5-video-vae-bf16.safetensors",
+      "size": 1472223346,
+      "sha256": "847e14ca7f3355debca0cea4eaa24ac0fbcdf0061da054ac89ca638a869ddba3",
+      "licence": "ltx"
+    },
+    {
+      "key": "audio_vae",
+      "name": "ltx-2.5-audio-vae-bf16.safetensors",
+      "folder": "vae",
+      "url": "https://huggingface.co/Lightricks/LTX-2.5/resolve/69ecadd4932572caf956135d41cbcdbd697aa442/vae/ltx-2.5-audio-vae-bf16.safetensors",
+      "size": 364866540,
+      "sha256": "c52733d37f6a7fb7949c3dc0fb468c6cb2169e4d836983a73babb9f0d54837a5",
+      "licence": "ltx"
+    }
+  ],
+  "modes": {
+    "first_frame": {
+      "label": "First frame",
+      "files": [
+        "model",
+        "text_encoder",
+        "vae",
+        "audio_vae"
+      ],
+      "graph": "first_frame.json",
+      "inputs": {
+        "image": [
+          [
+            "image",
+            "image"
+          ]
+        ],
+        "prompt": [
+          [
+            "prompt",
+            "text"
+          ]
+        ],
+        "seed": [
+          [
+            "noise",
+            "noise_seed"
+          ]
+        ],
+        "frames": [
+          [
+            "latent",
+            "length"
+          ],
+          [
+            "sound",
+            "frames_number"
+          ]
+        ],
+        "width": [
+          [
+            "latent",
+            "width"
+          ]
+        ],
+        "height": [
+          [
+            "latent",
+            "height"
+          ]
+        ]
+      }
+    },
+    "first_last": {
+      "label": "First and last frame",
+      "files": [
+        "model",
+        "text_encoder",
+        "vae",
+        "audio_vae"
+      ],
+      "graph": "first_last.json",
+      "inputs": {
+        "image": [
+          [
+            "image",
+            "image"
+          ]
+        ],
+        "prompt": [
+          [
+            "prompt",
+            "text"
+          ]
+        ],
+        "seed": [
+          [
+            "noise",
+            "noise_seed"
+          ]
+        ],
+        "frames": [
+          [
+            "latent",
+            "length"
+          ],
+          [
+            "sound",
+            "frames_number"
+          ]
+        ],
+        "width": [
+          [
+            "latent",
+            "width"
+          ]
+        ],
+        "height": [
+          [
+            "latent",
+            "height"
+          ]
+        ],
+        "last_image": [
+          [
+            "last",
+            "image"
+          ]
+        ]
+      }
+    }
+  }
+}

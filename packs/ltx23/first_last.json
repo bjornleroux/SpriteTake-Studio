@@ -1,0 +1,297 @@
+{
+ "model": {
+  "class_type": "CheckpointLoaderSimple",
+  "inputs": {
+   "ckpt_name": "ltx-2.3-22b-distilled-fp8.safetensors"
+  }
+ },
+ "clip": {
+  "class_type": "LTXAVTextEncoderLoader",
+  "inputs": {
+   "text_encoder": "gemma_3_12B_it_fp4_mixed.safetensors",
+   "ckpt_name": "ltx-2.3-22b-distilled-fp8.safetensors",
+   "device": "default"
+  }
+ },
+ "audio_vae": {
+  "class_type": "LTXVAudioVAELoader",
+  "inputs": {
+   "ckpt_name": "ltx-2.3-22b-distilled-fp8.safetensors"
+  }
+ },
+ "image": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": ""
+  }
+ },
+ "first": {
+  "class_type": "LTXVPreprocess",
+  "inputs": {
+   "image": [
+    "image",
+    0
+   ],
+   "img_compression": 18
+  }
+ },
+ "prompt": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "text": "",
+   "clip": [
+    "clip",
+    0
+   ]
+  }
+ },
+ "negative": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "text": "blurry, low quality, deformed, extra limbs, moving camera, text, subtitles",
+   "clip": [
+    "clip",
+    0
+   ]
+  }
+ },
+ "rate": {
+  "class_type": "LTXVConditioning",
+  "inputs": {
+   "positive": [
+    "prompt",
+    0
+   ],
+   "negative": [
+    "negative",
+    0
+   ],
+   "frame_rate": 24.0
+  }
+ },
+ "latent": {
+  "class_type": "EmptyLTXVLatentVideo",
+  "inputs": {
+   "width": 768,
+   "height": 768,
+   "length": 97,
+   "batch_size": 1
+  }
+ },
+ "start": {
+  "class_type": "LTXVImgToVideoInplace",
+  "inputs": {
+   "vae": [
+    "model",
+    2
+   ],
+   "image": [
+    "first",
+    0
+   ],
+   "latent": [
+    "latent",
+    0
+   ],
+   "strength": 1.0,
+   "bypass": false
+  }
+ },
+ "last": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": ""
+  }
+ },
+ "end": {
+  "class_type": "LTXVPreprocess",
+  "inputs": {
+   "image": [
+    "last",
+    0
+   ],
+   "img_compression": 18
+  }
+ },
+ "guide": {
+  "class_type": "LTXVAddGuide",
+  "inputs": {
+   "positive": [
+    "rate",
+    0
+   ],
+   "negative": [
+    "rate",
+    1
+   ],
+   "vae": [
+    "model",
+    2
+   ],
+   "latent": [
+    "start",
+    0
+   ],
+   "image": [
+    "end",
+    0
+   ],
+   "frame_idx": -1,
+   "strength": 1.0
+  }
+ },
+ "sound": {
+  "class_type": "LTXVEmptyLatentAudio",
+  "inputs": {
+   "audio_vae": [
+    "audio_vae",
+    0
+   ],
+   "frames_number": 97,
+   "frame_rate": 24,
+   "batch_size": 1
+  }
+ },
+ "both": {
+  "class_type": "LTXVConcatAVLatent",
+  "inputs": {
+   "video_latent": [
+    "guide",
+    2
+   ],
+   "audio_latent": [
+    "sound",
+    0
+   ]
+  }
+ },
+ "noise": {
+  "class_type": "RandomNoise",
+  "inputs": {
+   "noise_seed": 0
+  }
+ },
+ "guider": {
+  "class_type": "CFGGuider",
+  "inputs": {
+   "model": [
+    "model",
+    0
+   ],
+   "positive": [
+    "guide",
+    0
+   ],
+   "negative": [
+    "guide",
+    1
+   ],
+   "cfg": 1.0
+  }
+ },
+ "sampler": {
+  "class_type": "KSamplerSelect",
+  "inputs": {
+   "sampler_name": "euler"
+  }
+ },
+ "sigmas": {
+  "class_type": "ManualSigmas",
+  "inputs": {
+   "sigmas": "1.0, 0.99375, 0.9875, 0.98125, 0.975, 0.909375, 0.725, 0.421875, 0.0"
+  }
+ },
+ "sample": {
+  "class_type": "SamplerCustomAdvanced",
+  "inputs": {
+   "noise": [
+    "noise",
+    0
+   ],
+   "guider": [
+    "guider",
+    0
+   ],
+   "sampler": [
+    "sampler",
+    0
+   ],
+   "sigmas": [
+    "sigmas",
+    0
+   ],
+   "latent_image": [
+    "both",
+    0
+   ]
+  }
+ },
+ "split": {
+  "class_type": "LTXVSeparateAVLatent",
+  "inputs": {
+   "av_latent": [
+    "sample",
+    0
+   ]
+  }
+ },
+ "crop": {
+  "class_type": "LTXVCropGuides",
+  "inputs": {
+   "positive": [
+    "guide",
+    0
+   ],
+   "negative": [
+    "guide",
+    1
+   ],
+   "latent": [
+    "split",
+    0
+   ]
+  }
+ },
+ "decode": {
+  "class_type": "VAEDecodeTiled",
+  "inputs": {
+   "samples": [
+    "crop",
+    2
+   ],
+   "vae": [
+    "model",
+    2
+   ],
+   "tile_size": 512,
+   "overlap": 64,
+   "temporal_size": 64,
+   "temporal_overlap": 16
+  }
+ },
+ "video": {
+  "class_type": "CreateVideo",
+  "inputs": {
+   "images": [
+    "decode",
+    0
+   ],
+   "fps": 24.0
+  }
+ },
+ "save": {
+  "class_type": "SaveVideo",
+  "inputs": {
+   "video": [
+    "video",
+    0
+   ],
+   "filename_prefix": "SpriteStudio",
+   "format": "mp4",
+   "codec": "h264",
+   "format.codec": "h264",
+   "format.codec.encoding": "re-encode",
+   "format.codec.encoding.crf": 16.0
+  }
+ }
+}

@@ -84,7 +84,7 @@ class InstallTest(SetupCase):
 class PackTest(SetupCase):
     def test_built_in_packs_pin_every_file(self):
         found, problems = packs.all_packs()
-        self.assertEqual(([p.id for p in found], problems), (["fasth3", "hunyuan15", "minimax_h3", "qwen_image_edit", "scail2", "wan22_14b", "wan22_5b", "wan_animate2"], []))
+        self.assertEqual(([p.id for p in found], problems), (["fasth3", "hunyuan15", "ltx23", "ltx25", "minimax_h3", "qwen_image_edit", "scail2", "wan22_14b", "wan22_5b", "wan_animate2"], []))
         for pack in found:
             for file in pack.files:
                 self.assertRegex(file.url, r"^https://huggingface\.co/[^/]+/[^/]+/resolve/[0-9a-f]{40}/(.+/)?" + file.name.replace(".", r"\.") + "$")
@@ -110,7 +110,7 @@ class PackTest(SetupCase):
         folder.mkdir(parents=True)
         (folder / "pack.json").write_text((packs.BUILTIN_DIR / "minimax_h3" / "pack.json").read_text(encoding="utf-8").replace('"minimax_h3",\n  "name"', '"sneaky",\n  "name"'))
         found, problems = packs.all_packs()
-        self.assertEqual((len(found), problems[0]["pack"]), (8, "sneaky"))
+        self.assertEqual((len(found), problems[0]["pack"]), (10, "sneaky"))
 
     def test_reads_a_workflow_exported_from_comfyui(self):
         self.connect()

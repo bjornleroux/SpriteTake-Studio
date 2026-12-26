@@ -43,6 +43,8 @@ A pack describes one model: its files, its licences and what it can do. SpriteTa
 | Wan 2.2 14B | Yes | Yes | | 38 GB |
 | Wan 2.2 5B | Yes | | | 18 GB |
 | HunyuanVideo 1.5 | Yes | | | 22 GB |
+| LTX 2.3 | Yes | Yes | | 39 GB |
+| LTX 2.5 | Yes | Yes | | 39 GB, and a free Hugging Face account |
 | SCAIL-2 | | | Yes | 29 GB |
 | Wan Animate 2 | | | Yes | 25 GB |
 | Qwen Image Edit 2511 | Turns the character or object to face a chosen direction before animating | | | 31 GB |

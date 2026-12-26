@@ -34,8 +34,8 @@ PROVIDER_REGISTRY = {
 
 
 def model_label(video_model: str, stored: str | None = None) -> str:
-    """Display name of a job's stored video_model: jobs rendered before LTX was removed still say
-    ltx23, and a job keeps the name of a pack the user has since removed."""
+    """Display name of a job's stored video_model: old LTX jobs say ltx23,
+    and a job keeps the name of a pack the user has since removed."""
     if video_model == "ltx23":
         return "LTX 2.3"
     from . import packs
