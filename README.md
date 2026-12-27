@@ -4,7 +4,9 @@
 
 SpriteTake Studio turns a picture or a video into game-ready sprites: transparent frames, a sprite sheet and an animated preview. It works for characters, animals, vehicles, objects and effects such as explosions.
 
-[![Watch the SpriteTake Studio advert on YouTube: one picture in, whole animation out](docs/images/advert.jpg)](https://www.youtube.com/watch?v=1OVo5lmgESo)
+https://github.com/user-attachments/assets/9b30d744-da92-420f-81b9-f7ab23b4a3bf
+
+[Watch it on YouTube](https://www.youtube.com/watch?v=1OVo5lmgESo)
 
 1. Make a video from your picture with a video model on your own computer, or import a video you already have.
 2. Pick the frames you want. The background is removed and the subject kept steady.
