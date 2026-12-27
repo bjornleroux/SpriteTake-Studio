@@ -190,39 +190,27 @@ Each run is stored under `data/jobs/<job-id>/`. `master_frames/` is the immutabl
 
 ## Credits
 
-SpriteTake Studio uses these projects, unchanged. The Inter typeface is included in this repository; you install or download the rest yourself, each under its own licence.
-
-### Software
-
 | Project | By | What it does here | Licence |
 | --- | --- | --- | --- |
 | [ComfyUI](https://github.com/Comfy-Org/ComfyUI) | Comfy Org | Runs every model. The built-in packs need no add-ons, only SpriteTake Studio's own nodes in `comfy_nodes/` | GPL 3.0 |
-| [Kimodo](https://github.com/nv-tlabs/kimodo) (optional) | NVIDIA | Makes a human motion from a sentence | Code: Apache 2.0. Model: NVIDIA Open Model License |
-| [MotionBricks](https://github.com/NVlabs/motionbricks) (optional) | NVIDIA | Provides the skeleton used to draw that motion | Code: Apache 2.0 |
-| [MatAnyone 2](https://github.com/pq-yang/MatAnyone2) (optional) | Peiqing Yang, Shangchen Zhou, Kai Hao and Qingyi Tao | Removes the background by following the subject through the whole clip | NTU S-Lab License 1.0, non-commercial use only |
-| [SAM 3.1](https://github.com/facebookresearch/sam3) (optional) | Meta | Finds the character, so scenery can be cut away. SCAIL-2 uses it too | SAM License |
-| [CorridorKey](https://github.com/nikopueringer/CorridorKey) (optional) | Niko Pueringer, Corridor Digital | Cleans the colours of green-screen clips | Corridor Key Licence, based on CC BY-NC-SA 4.0 |
+| [Kimodo](https://github.com/nv-tlabs/kimodo) | NVIDIA | Makes a human motion from a sentence | Code: Apache 2.0. Model: NVIDIA Open Model License |
+| [MotionBricks](https://github.com/NVlabs/motionbricks) | NVIDIA | Provides the skeleton used to draw that motion | Code: Apache 2.0 |
+| [MatAnyone 2](https://github.com/pq-yang/MatAnyone2) | Peiqing Yang, Shangchen Zhou, Kai Hao and Qingyi Tao | Removes the background by following the subject through the whole clip | NTU S-Lab License 1.0, non-commercial use only |
+| [SAM 3.1](https://github.com/facebookresearch/sam3) | Meta | Finds the character, so scenery can be cut away | SAM License |
+| [CorridorKey](https://github.com/nikopueringer/CorridorKey) | Niko Pueringer, Corridor Digital | Cleans the colours of green-screen clips | Corridor Key Licence, based on CC BY-NC-SA 4.0 |
 | [rembg](https://github.com/danielgatis/rembg) | Daniel Gatis | Removes difficult backgrounds, frame by frame | MIT |
-| [OpenCV](https://opencv.org/) | Its contributors | Reads and writes videos, and works on the frames | Apache 2.0 |
-| [Pillow](https://python-pillow.github.io/) and [NumPy](https://numpy.org/) | Their contributors | Make the transparent frames and sprite sheets | MIT-CMU; BSD |
-| [FastAPI](https://fastapi.tiangolo.com/), [Uvicorn](https://uvicorn.dev/) and [HTTPX](https://www.python-httpx.org/) | Sebastián Ramírez; Encode | The local server behind the interface | MIT; BSD |
-| [PyYAML](https://pyyaml.org/) | Kirill Simonov | Reads and writes ComfyUI's list of model folders | MIT |
-| [pywebview](https://pywebview.flowrl.com/) | Roman Sirokov | The app window on Windows | BSD |
-| [MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk) (optional) | Model Context Protocol | Lets AI assistants use SpriteTake Studio | MIT |
-| [Inter](https://github.com/rsms/inter) | Rasmus Andersson | The typeface of the interface, in `static/fonts/` | [SIL Open Font License 1.1](static/fonts/inter-OFL.txt) |
+| [Inter](https://github.com/rsms/inter) | Rasmus Andersson | The typeface of the interface, included in `static/fonts/` | [SIL Open Font License 1.1](static/fonts/inter-OFL.txt) |
 
-### Models
-
-You choose which of these to download. The **Models** screen links to the licence of every file.
+Models you can choose:
 
 | Model | By | Licence |
 | --- | --- | --- |
-| [MiniMax H3](https://huggingface.co/MiniMaxAI/MiniMax-H3) | MiniMax. Its [four-step version](https://huggingface.co/lightx2v/Minimax-h3-Turbo) is by LightX2V and its [pose control](https://huggingface.co/alibaba-pai/MiniMax-H3-Fun-Controlnet-Union) by Alibaba PAI | MiniMax H3 Community License |
-| [FastH3](https://huggingface.co/FastVideo/FastVideo-FastH3-8-Step-V2) | [FastVideo](https://github.com/hao-ai-lab/FastVideo), from MiniMax H3 | MiniMax H3 Community License |
-| [Wan 2.2](https://github.com/Wan-Video/Wan2.2) and [Wan Animate 2](https://github.com/Wan-Video/Wan-Animate-2) | Alibaba. The four-step version of Wan 2.2 is by [LightX2V](https://github.com/ModelTC/LightX2V) | Apache 2.0 |
-| [LTX 2.3](https://huggingface.co/Lightricks/LTX-2.3) and [LTX 2.5](https://huggingface.co/Lightricks/LTX-2.5) | Lightricks. The [4-bit version](https://huggingface.co/JoaoZaokk/LTX-2.5-22B-distilled-W4A8-ConvRot) of LTX 2.5 is by JoaoZaokk | LTX-2 and LTX-2.x Community Licenses |
+| [MiniMax H3](https://huggingface.co/MiniMaxAI/MiniMax-H3) | MiniMax | MiniMax H3 Community License |
+| [FastH3](https://huggingface.co/FastVideo/FastVideo-FastH3-8-Step-V2) | FastVideo | MiniMax H3 Community License |
+| [Wan 2.2](https://github.com/Wan-Video/Wan2.2) and [Wan Animate 2](https://github.com/Wan-Video/Wan-Animate-2) | Alibaba | Apache 2.0 |
+| [LTX 2.3](https://huggingface.co/Lightricks/LTX-2.3) and [LTX 2.5](https://huggingface.co/Lightricks/LTX-2.5) | Lightricks | LTX-2 and LTX-2.x Community Licenses |
 | [SCAIL-2](https://github.com/zai-org/SCAIL-2) | Zhipu AI | MIT or Apache 2.0 |
-| [Qwen Image Edit 2511](https://huggingface.co/Qwen/Qwen-Image-Edit-2511) | Alibaba. Its [four-step version](https://huggingface.co/lightx2v/Qwen-Image-Edit-2511-Lightning) is by LightX2V | Apache 2.0 |
+| [Qwen Image Edit 2511](https://huggingface.co/Qwen/Qwen-Image-Edit-2511) | Alibaba | Apache 2.0 |
 
 ## Licence
 
