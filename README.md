@@ -207,6 +207,10 @@ A finished video is kept when a later step fails, for example background removal
 
 Each run is stored under `data/jobs/<job-id>/`. `master_frames/` is the immutable extracted set; `curation.json` stores display order and hidden status; `frames/`, the animation, sheet and manifest are rebuildable exports. The most recent job reopens after a browser refresh. Custom prompt presets are stored locally in `data/custom_prompt_presets.json`. This data is ignored by Git.
 
+## Support the project
+
+SpriteTake Studio is free, with nothing locked. If it helps you, you can [support it on Patreon](https://www.patreon.com/c/BjornLeRoux) with a one-off payment. The money goes towards development.
+
 ## Licence
 
 Copyright 2026 [Bjorn Le Roux](https://github.com/bjornleroux).
