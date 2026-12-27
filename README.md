@@ -78,7 +78,7 @@ A pack describes one model: its files, its licences and what it can do. SpriteTa
 | Wan Animate 2 | | | Yes | 25 GB |
 | Qwen Image Edit 2511 | Turns the character or object to face a chosen direction before animating | | | 31 GB |
 
-Some packs share files, so a second one is often a smaller download.
+The packs need no ComfyUI add-ons. Some share files, so a second one is often a smaller download.
 
 **Smaller versions.** Some models come in more than one version: the same model, compressed further into smaller files. Pick one under **Version** on the model's card. SpriteTake Studio suggests one for your graphics card, and shows the smallest card each version works on. A smaller version is a smaller download and leaves less to load for every render, but its pictures can differ more from the original model's. Your choice is used for downloads and for every render, and you can switch back at any time.
 
@@ -188,36 +188,13 @@ A finished video is kept when a later step fails, for example background removal
 
 Each run is stored under `data/jobs/<job-id>/`. `master_frames/` is the immutable extracted set; `curation.json` stores display order and hidden status; `frames/`, the animation, sheet and manifest are rebuildable exports. The most recent job reopens after a browser refresh. Custom prompt presets are stored locally in `data/custom_prompt_presets.json`. This data is ignored by Git.
 
-## Credits
-
-| Project | By | What it does here | Licence |
-| --- | --- | --- | --- |
-| [ComfyUI](https://github.com/Comfy-Org/ComfyUI) | Comfy Org | Runs every model. The built-in packs need no add-ons, only SpriteTake Studio's own nodes in `comfy_nodes/` | GPL 3.0 |
-| [Kimodo](https://github.com/nv-tlabs/kimodo) | NVIDIA | Makes a human motion from a sentence | Code: Apache 2.0. Model: NVIDIA Open Model License |
-| [MotionBricks](https://github.com/NVlabs/motionbricks) | NVIDIA | Provides the skeleton used to draw that motion | Code: Apache 2.0 |
-| [MatAnyone 2](https://github.com/pq-yang/MatAnyone2) | Peiqing Yang, Shangchen Zhou, Kai Hao and Qingyi Tao | Removes the background by following the subject through the whole clip | NTU S-Lab License 1.0, non-commercial use only |
-| [SAM 3.1](https://github.com/facebookresearch/sam3) | Meta | Finds the character, so scenery can be cut away | SAM License |
-| [CorridorKey](https://github.com/nikopueringer/CorridorKey) | Niko Pueringer, Corridor Digital | Cleans the colours of green-screen clips | Corridor Key Licence, based on CC BY-NC-SA 4.0 |
-| [rembg](https://github.com/danielgatis/rembg) | Daniel Gatis | Removes difficult backgrounds, frame by frame | MIT |
-| [Inter](https://github.com/rsms/inter) | Rasmus Andersson | The typeface of the interface, included in `static/fonts/` | [SIL Open Font License 1.1](static/fonts/inter-OFL.txt) |
-
-Models you can choose:
-
-| Model | By | Licence |
-| --- | --- | --- |
-| [MiniMax H3](https://huggingface.co/MiniMaxAI/MiniMax-H3) | MiniMax | MiniMax H3 Community License |
-| [FastH3](https://huggingface.co/FastVideo/FastVideo-FastH3-8-Step-V2) | FastVideo | MiniMax H3 Community License |
-| [Wan 2.2](https://github.com/Wan-Video/Wan2.2) and [Wan Animate 2](https://github.com/Wan-Video/Wan-Animate-2) | Alibaba | Apache 2.0 |
-| [LTX 2.3](https://huggingface.co/Lightricks/LTX-2.3) and [LTX 2.5](https://huggingface.co/Lightricks/LTX-2.5) | Lightricks | LTX-2 and LTX-2.x Community Licenses |
-| [SCAIL-2](https://github.com/zai-org/SCAIL-2) | Zhipu AI | MIT or Apache 2.0 |
-| [Qwen Image Edit 2511](https://huggingface.co/Qwen/Qwen-Image-Edit-2511) | Alibaba | Apache 2.0 |
-
 ## Licence
 
 Copyright 2026 [Bjorn Le Roux](https://github.com/bjornleroux).
 
 - SpriteTake Studio and its Unity package are under the [Apache License 2.0](LICENSE). You may use, change and share them, also in games you sell.
 - The ComfyUI nodes in `comfy_nodes/` are under the [GNU General Public License, version 3](comfy_nodes/LICENSE), the same licence as ComfyUI, because they run inside it.
+- The [Inter](https://github.com/rsms/inter) typeface in `static/fonts/` is under the [SIL Open Font License 1.1](static/fonts/inter-OFL.txt).
 
 **Credit is required.** If you share SpriteTake Studio, a changed version or something built from its code, keep the copyright lines and include the text of [NOTICE](NOTICE). For the ComfyUI nodes, keep the two lines at the top of `comfy_nodes/__init__.py`. A game that ships with the Unity package needs the text of [its own NOTICE](engines/unity/com.spritestudio.character/NOTICE.txt), for example on the credits screen. Sprites you make with the tool need no credit to SpriteTake Studio.
 
