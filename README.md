@@ -50,8 +50,6 @@ A pack describes one model: its files, its licences and what it can do. SpriteTa
 
 Some packs share files, so a second one is often a smaller download. SpriteTake Studio was built with MiniMax H3.
 
-**Graphics cards with 8 or 16 GB.** MiniMax H3, FastH3 and LTX 2.5 were rendered with graphics memory limited to what cards of 8 GB leave free, on a computer with a faster card. A real card of that size takes longer.
-
 **Smaller versions.** Some models come in more than one version: the same model, compressed further into smaller files. Pick one under **Version** on the model's card. SpriteTake Studio suggests one for your graphics card, and shows the smallest card each version works on. A smaller version is a smaller download and leaves less to load for every render, but its pictures can differ more from the original model's. Your choice is used for downloads and for every render, and you can switch back at any time.
 
 ComfyUI keeps the part of a model that does not fit on the graphics card in the computer's memory, or reads it from the disk. On a small card, a fast SSD for the model files therefore saves the most time. On cards of 24 GB and more, SpriteTake Studio asks ComfyUI to keep 2 GB free, because some renders took much longer when the card was completely full.
