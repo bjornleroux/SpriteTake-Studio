@@ -1,3 +1,5 @@
+![SpriteTake Studio: turn a picture or a video into game-ready sprites](docs/images/banner.png)
+
 # SpriteTake Studio
 
 SpriteTake Studio turns a picture or a video into game-ready sprites: transparent frames, a sprite sheet and an animated preview. It works for characters, animals, vehicles, objects and effects such as explosions.
@@ -186,13 +188,58 @@ A finished video is kept when a later step fails, for example background removal
 
 Each run is stored under `data/jobs/<job-id>/`. `master_frames/` is the immutable extracted set; `curation.json` stores display order and hidden status; `frames/`, the animation, sheet and manifest are rebuildable exports. The most recent job reopens after a browser refresh. Custom prompt presets are stored locally in `data/custom_prompt_presets.json`. This data is ignored by Git.
 
-## Local components used
+## Credits
 
-- The model files of the packs you choose, from your own ComfyUI models folders.
-- ComfyUI's built-in nodes, plus SpriteTake Studio's own in `comfy_nodes/`. The built-in packs need no add-ons.
-- FFmpeg/OpenCV for decoding, Pillow for transparent frames and sheet assembly, and optional rembg for difficult backgrounds.
-- The in-place walking prompt and the way loops are cut follow [sprite-gen](https://github.com/aldegad/sprite-gen) (copyright 2026 Alex Kim, Apache License 2.0).
-- The [Inter](https://rsms.me/inter/) typeface for the interface, bundled in `static/fonts/` under the SIL Open Font License 1.1 (`static/fonts/inter-OFL.txt`).
+SpriteTake Studio is built on the work of these projects. Thank you to everyone behind them. Only sprite-gen's wording and method and the Inter typeface are part of this repository; you install or download the rest yourself, each under its own licence.
+
+### Tools and code
+
+| Project | By | What it does here | Licence |
+| --- | --- | --- | --- |
+| [ComfyUI](https://github.com/Comfy-Org/ComfyUI) | Comfy Org | Runs every model. The built-in packs need no add-ons, only SpriteTake Studio's own nodes in `comfy_nodes/` | GPL 3.0 |
+| [sprite-gen](https://github.com/aldegad/sprite-gen) | Alex Kim | The in-place walking prompt and the way loops are cut follow it | Apache 2.0 |
+| [Inter](https://github.com/rsms/inter) | Rasmus Andersson | The typeface of the interface, in `static/fonts/` | [SIL Open Font License 1.1](static/fonts/inter-OFL.txt) |
+| [OpenCV](https://opencv.org/), with [FFmpeg](https://ffmpeg.org/) | Their contributors | Reads and writes videos, and works on the frames | Apache 2.0; LGPL 2.1 |
+| [Pillow](https://python-pillow.github.io/) and [NumPy](https://numpy.org/) | Their contributors | Make the transparent frames and sprite sheets | MIT-CMU; BSD |
+| [FastAPI](https://fastapi.tiangolo.com/), [Uvicorn](https://uvicorn.dev/) and [HTTPX](https://www.python-httpx.org/) | Sebastián Ramírez; Encode | The local server behind the interface | MIT; BSD |
+| [pywebview](https://pywebview.flowrl.com/) | Roman Sirokov | The app window on Windows | BSD |
+| [MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk) | Model Context Protocol | Lets AI assistants use SpriteTake Studio | MIT |
+
+It also uses [ONNX Runtime](https://onnxruntime.ai/) (Microsoft, MIT), [PyYAML](https://pyyaml.org/) (MIT) and [python-multipart](https://github.com/Kludex/python-multipart) (Apache 2.0).
+
+### Background removal (optional)
+
+| Project | By | What it does here | Licence |
+| --- | --- | --- | --- |
+| [rembg](https://github.com/danielgatis/rembg), with [U²-Net](https://github.com/xuebinqin/U-2-Net) | Daniel Gatis; Xuebin Qin and others | Removes difficult backgrounds, frame by frame | MIT; Apache 2.0 |
+| [MatAnyone 2](https://github.com/pq-yang/MatAnyone2) | Peiqing Yang, Shangchen Zhou, Kai Hao and Qingyi Tao | Follows the subject through the whole clip and gives it soft edges | NTU S-Lab License 1.0, non-commercial use only |
+| [SAM 3.1](https://github.com/facebookresearch/sam3) (Segment Anything) | Meta | Finds the character, so scenery can be cut away. SCAIL-2 uses it too | SAM License |
+| [CorridorKey](https://github.com/nikopueringer/CorridorKey) | Niko Pueringer, Corridor Digital | Cleans the colours of green-screen clips | Corridor Key Licence, based on CC BY-NC-SA 4.0 |
+
+### Motion from text (optional)
+
+| Project | By | What it does here | Licence |
+| --- | --- | --- | --- |
+| [Kimodo](https://github.com/nv-tlabs/kimodo) | NVIDIA | Makes a human motion from a sentence | Code: Apache 2.0. Model: NVIDIA Open Model License |
+| [MotionBricks](https://github.com/NVlabs/motionbricks) | NVIDIA | Provides the skeleton used to draw that motion | Code: Apache 2.0 |
+| [SOMA](https://github.com/NVlabs/SOMA-X) | NVIDIA | The body model both of them share | Apache 2.0 |
+| [LLM2Vec](https://github.com/McGill-NLP/llm2vec), on Llama 3 | McGill NLP; Meta | Reads the sentence for Kimodo | MIT; Llama 3 Community License |
+| [OpenPose](https://github.com/CMU-Perceptual-Computing-Lab/openpose) | Carnegie Mellon University | The style in which the skeleton is drawn. Its code is not used | Not needed |
+
+### Models
+
+| Model | By | Licence |
+| --- | --- | --- |
+| [MiniMax H3](https://huggingface.co/MiniMaxAI/MiniMax-H3) | MiniMax. Its [four-step version](https://huggingface.co/lightx2v/Minimax-h3-Turbo) is by LightX2V and its [pose control](https://huggingface.co/alibaba-pai/MiniMax-H3-Fun-Controlnet-Union) by Alibaba PAI | MiniMax H3 Community License |
+| [FastH3](https://huggingface.co/FastVideo/FastVideo-FastH3-8-Step-V2) | [FastVideo](https://github.com/hao-ai-lab/FastVideo), from MiniMax H3 | MiniMax H3 Community License |
+| [Wan 2.2](https://github.com/Wan-Video/Wan2.2) and [Wan Animate 2](https://github.com/Wan-Video/Wan-Animate-2) | Alibaba. The four-step version of Wan 2.2 is by [LightX2V](https://github.com/ModelTC/LightX2V) | Apache 2.0 |
+| [LTX 2.3](https://huggingface.co/Lightricks/LTX-2.3) and [LTX 2.5](https://huggingface.co/Lightricks/LTX-2.5) | Lightricks. The [4-bit version](https://huggingface.co/JoaoZaokk/LTX-2.5-22B-distilled-W4A8-ConvRot) of LTX 2.5 is by JoaoZaokk | LTX-2 and LTX-2.x Community Licenses |
+| [SCAIL-2](https://github.com/zai-org/SCAIL-2) | Zhipu AI | MIT or Apache 2.0 |
+| [Qwen Image Edit 2511](https://huggingface.co/Qwen/Qwen-Image-Edit-2511) | Alibaba. Its [four-step version](https://huggingface.co/lightx2v/Qwen-Image-Edit-2511-Lightning) is by LightX2V | Apache 2.0 |
+
+[Comfy Org](https://huggingface.co/Comfy-Org) prepared most of these files for ComfyUI. The models read your prompt with Qwen (Alibaba), or with Gemma or UMT5 (Google). The **Models** screen links to the licence of every file.
+
+The character in the banner was animated with Wan 2.2 14B.
 
 ## Licence
 
