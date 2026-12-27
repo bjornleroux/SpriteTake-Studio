@@ -12,6 +12,18 @@ File formats, settings and tool names use the short name `sprite-studio`.
 
 SpriteTake Studio is the workspace. It includes no AI models: it runs the video models you choose in your own [ComfyUI](https://www.comfy.org/download).
 
+### Install with your AI assistant (recommended)
+
+Paste this into an assistant that can run commands on your computer, such as Claude Code or Codex:
+
+```text
+Check this repo and install it for me: https://github.com/bjornleroux/SpriteTake-Studio
+```
+
+AI assistants: follow [AGENTS.md](AGENTS.md). It has the install steps, what to ask first, and what to leave to the user, such as choosing models.
+
+### Install it yourself
+
 1. Install ComfyUI and check that it opens.
 2. Download SpriteTake Studio: on [its GitHub page](https://github.com/bjornleroux/SpriteTake-Studio), choose **Code > Download ZIP** and extract the ZIP to a folder of your choice. Or, with Git: `git clone https://github.com/bjornleroux/SpriteTake-Studio.git`.
 3. Install Python 3.11 to 3.14 ([python.org](https://www.python.org/downloads/)). Then install SpriteTake Studio's own Python packages: open PowerShell in the SpriteTake Studio folder (the one with this README in it) and run:
@@ -24,27 +36,22 @@ SpriteTake Studio is the workspace. It includes no AI models: it runs the video 
    With another version, put its number in place of 3.13.
 
    On a Mac, use `python3 -m venv .venv`, then `.venv/bin/python -m pip install -r requirements.txt`, start it with `.venv/bin/python -m app.main` and open the address it prints (normally `http://127.0.0.1:7865`).
-4. Double-click `Start SpriteTake Studio.cmd`. If Windows warns that it comes from the internet or an unknown publisher, that is because the file is not signed; choose to run it. The **Models** screen opens by itself the first time:
-   - **ComfyUI**: choose the folder it found, or browse to it. **Test ComfyUI** starts it and checks that it can run the chosen model.
-   - **Models**: say what you want to do, and pick one of the models listed for it. Each one shows its maker, features, file size and licence, and for some models the suggested graphics memory or a choice of versions. Models whose files you already have are listed first.
+4. Double-click `Start SpriteTake Studio.cmd`. If Windows warns that it comes from the internet or an unknown publisher, that is because the file is not signed; choose to run it.
+
+### Choose ComfyUI and a model
+
+The **Models** screen opens by itself the first time:
+
+- **ComfyUI**: choose the folder it found, or browse to it. **Test ComfyUI** starts it and checks that it can run the chosen model.
+- **Models**: say what you want to do, and pick one of the models listed for it. Each one shows its maker, features, file size and licence, and for some models the suggested graphics memory or a choice of versions. Models whose files you already have are listed first.
 
 Downloads go into a models folder you choose. SpriteTake Studio skips files you already have, never overwrites or deletes a model file, continues a download that was interrupted, and checks each finished file against its published checksum.
 
 **Licences are between you and each model's author.** SpriteTake Studio shows what it knows about them, but which model you use, and whether its licence covers your country and your purpose, is your responsibility. MiniMax H3's free licence, for example, does not cover the US, UK, EU or South Korea.
 
-### Let your AI assistant install it
-
-Paste this into an assistant that can run commands on your computer, such as Claude Code or Codex:
-
-```text
-Check this repo and install it for me: https://github.com/bjornleroux/SpriteTake-Studio
-```
-
-AI assistants: follow [AGENTS.md](AGENTS.md). It has the install steps, what to ask first, and what to leave to the user, such as choosing models.
-
 ### Three ways to start it
 
-These files are for Windows; on a Mac, use the command in step 3 of the setup. Each is in the SpriteTake Studio folder. Double-click the one you need:
+These files are for Windows; on a Mac, use the command in step 3 of **Install it yourself**. Each is in the SpriteTake Studio folder. Double-click the one you need:
 
 | File | What it does | Use it for | How to stop |
 | --- | --- | --- | --- |
