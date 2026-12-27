@@ -32,6 +32,42 @@ Downloads go into a models folder you choose. SpriteTake Studio skips files you 
 
 **Licences are between you and each model's author.** SpriteTake Studio shows what it knows about them, but which model you use, and whether its licence covers your country and your purpose, is your responsibility. MiniMax H3's free licence, for example, does not cover the US, UK, EU or South Korea.
 
+### Let your AI assistant install it
+
+An assistant that can run commands on your computer, such as Claude Code or Codex, can do these steps for you. Copy this prompt, and put your own folder in the second line:
+
+```text
+Install SpriteTake Studio on this computer for me: https://github.com/bjornleroux/SpriteTake-Studio
+Put it in this folder: C:\SpriteTake-Studio
+
+Read the README of that repository first and follow its "Set up" section. Then:
+
+1. Check what is already here: ComfyUI, Git and Python 3.11 to 3.14. Tell me what is missing, and ask me before you install anything.
+2. Download SpriteTake Studio with Git, or as a ZIP file if I don't have Git. If the folder already has files in it, stop and ask me.
+3. In that folder, make a Python environment called .venv and install requirements-desktop.txt in it (on a Mac: requirements.txt). Don't install anything into ComfyUI's Python or the system's Python.
+4. Start it from that folder: on Windows with "powershell -ExecutionPolicy Bypass -File .\start.ps1", on a Mac with ".venv/bin/python -m app.main".
+5. Check that it runs: http://127.0.0.1:7865/api/health should answer with "service": "sprite-studio". If another program uses port 7865, try 7867 to 7874.
+6. Tell me the folder of my ComfyUI, so I can choose it on the Models screen that opens.
+
+Leave the models to me: don't download any and don't accept a licence for me. I pick them on the Models screen.
+Don't change or delete my ComfyUI, its add-ons or its models. If a step fails, show me the error and what you suggest before you try something else.
+When you are done, tell me in a few lines what you installed, where it is and how I start it next time (on Windows: double-click "Start SpriteTake Studio.cmd").
+```
+
+A chat assistant that cannot run commands can still guide you: give it the same prompt and ask for one step at a time.
+
+### Three ways to start it
+
+These files are for Windows; on a Mac, use the command in step 3 of the setup. Each is in the SpriteTake Studio folder. Double-click the one you need:
+
+| File | What it does | Use it for | How to stop |
+| --- | --- | --- | --- |
+| `Start SpriteTake Studio.cmd` | Opens SpriteTake Studio in its own window | Everyday use | Close the window, or **Close App** |
+| `Start SpriteTake Studio Browser.cmd` | Opens the same app in your web browser, next to a window with its messages | When the normal window does not open, or to see error messages | **Close App**. Closing only the browser tab leaves it running |
+| `Start SpriteTake Studio MCP.cmd` | Lets an AI assistant on this computer make sprites for you, at `http://127.0.0.1:7866/mcp` | Assistants that connect to a web address. Many start the connection themselves and don't need this file: see [MCP setup](docs/mcp.md) | Close its window. If SpriteTake Studio is still running, open it and use **Close App** |
+
+The first two are the same app with the same sprites and settings, and only one copy runs at a time. The third needs one more install first: `.venv\Scripts\python -m pip install -r requirements-mcp.txt`.
+
 ### Model packs
 
 A pack describes one model: its files, its licences and what it can do. SpriteTake Studio offers only the features the chosen pack supports. These packs are included (`packs/`); switch between them on the **Models** screen, or with **Video model** in the inspector:
