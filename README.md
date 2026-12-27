@@ -34,27 +34,13 @@ Downloads go into a models folder you choose. SpriteTake Studio skips files you 
 
 ### Let your AI assistant install it
 
-An assistant that can run commands on your computer, such as Claude Code or Codex, can do these steps for you. Copy this prompt, and put your own folder in the second line:
+Paste this into an assistant that can run commands on your computer, such as Claude Code or Codex:
 
 ```text
-Install SpriteTake Studio on this computer for me: https://github.com/bjornleroux/SpriteTake-Studio
-Put it in this folder: C:\SpriteTake-Studio
-
-Read the README of that repository first and follow its "Set up" section. Then:
-
-1. Check what is already here: ComfyUI, Git and Python 3.11 to 3.14. Tell me what is missing, and ask me before you install anything.
-2. Download SpriteTake Studio with Git, or as a ZIP file if I don't have Git. If the folder already has files in it, stop and ask me.
-3. In that folder, make a Python environment called .venv and install requirements-desktop.txt in it (on a Mac: requirements.txt). Don't install anything into ComfyUI's Python or the system's Python.
-4. Start it from that folder: on Windows with "powershell -ExecutionPolicy Bypass -File .\start.ps1", on a Mac with ".venv/bin/python -m app.main".
-5. Check that it runs: http://127.0.0.1:7865/api/health should answer with "service": "sprite-studio". If another program uses port 7865, try 7867 to 7874.
-6. Tell me the folder of my ComfyUI, so I can choose it on the Models screen that opens.
-
-Leave the models to me: don't download any and don't accept a licence for me. I pick them on the Models screen.
-Don't change or delete my ComfyUI, its add-ons or its models. If a step fails, show me the error and what you suggest before you try something else.
-When you are done, tell me in a few lines what you installed, where it is and how I start it next time (on Windows: double-click "Start SpriteTake Studio.cmd").
+Check this repo and install it for me: https://github.com/bjornleroux/SpriteTake-Studio
 ```
 
-A chat assistant that cannot run commands can still guide you: give it the same prompt and ask for one step at a time.
+AI assistants: follow [AGENTS.md](AGENTS.md). It has the install steps, what to ask first, and what to leave to the user, such as choosing models.
 
 ### Three ways to start it
 
