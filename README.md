@@ -4,11 +4,28 @@
 
 SpriteTake Studio turns a picture or a video into game-ready sprites: transparent frames, a sprite sheet and an animated preview. It works for characters, animals, vehicles, objects and effects such as explosions.
 
+[![Watch the SpriteTake Studio advert on YouTube: one picture in, whole animation out](docs/images/advert.jpg)](https://www.youtube.com/watch?v=1OVo5lmgESo)
+
 1. Make a video from your picture with a video model on your own computer, or import a video you already have.
 2. Pick the frames you want. The background is removed and the subject kept steady.
 3. Export the sprites, or a finished character for Unity.
 
 File formats, settings and tool names use the short name `sprite-studio`.
+
+## Tutorials
+
+| Video | Length |
+| --- | --- |
+| [Full feature tour](https://www.youtube.com/watch?v=wQJXHMRkWuY) | 6:20 |
+| [How to install it: ComfyUI, the app and a video model](https://www.youtube.com/watch?v=jeE2brVVnIU) | 2:06 |
+| [Turn one picture into a sprite sheet, start to finish](https://www.youtube.com/watch?v=h7hmfgc6DyA) | 1:31 |
+| [Write a good animation prompt](https://www.youtube.com/watch?v=xaIOOidNCkg) | 1:34 |
+| [Choose the right ending: loop, return, hold or disappear](https://www.youtube.com/watch?v=uPcMRzVn9Bc) | 1:27 |
+| [Make a clean run cycle that doesn't jump](https://www.youtube.com/watch?v=k5Bv77SpdoY) | 1:31 |
+| [Fix a sprite that is cut off at the edge](https://www.youtube.com/watch?v=KDi03xGIEK4) | 1:51 |
+| [How much graphics memory you need: 8 to 32 GB compared](https://www.youtube.com/watch?v=drWYbNh7TFk) | 3:51 |
+
+Or watch them all in the [YouTube playlist](https://www.youtube.com/playlist?list=PLCZV-zUfr_H8).
 
 ## Set up
 
