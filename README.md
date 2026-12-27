@@ -70,7 +70,6 @@ A pack describes one model: its files, its licences and what it can do. SpriteTa
 | MiniMax H3 | Yes, also as a reference | Yes | Yes | about 44 GB for one feature, 72 GB for all |
 | FastH3 | Yes, also as a reference | Yes | Yes | about 41 GB for one feature, 63 GB for all |
 | Wan 2.2 14B | Yes | Yes | | 38 GB |
-| Wan 2.2 5B | Yes | | | 18 GB |
 | LTX 2.3 | Yes | Yes | | 39 GB |
 | LTX 2.5 | Yes | Yes | | 39 GB, and a free Hugging Face account |
 | SCAIL-2 | | | Yes | 29 GB |

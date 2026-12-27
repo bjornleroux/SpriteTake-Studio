@@ -167,11 +167,11 @@ class SavedAnimationsTest(unittest.TestCase):
 class ModelChoiceTest(SetupCase):
     def test_status_lists_every_video_model_and_what_it_still_needs(self):
         self.connect()
-        self.install_pack("wan22_5b")
+        self.install_pack("wan22_14b")
         with patch.object(main, "kimodo_available", return_value="off"):
             listed = {m["id"]: m for m in TestClient(main.app).get("/api/status").json()["available_models"]}
         self.assertEqual(set(listed), {p.id for p in packs.all_packs()[0]} - {"qwen_image_edit"})
-        self.assertEqual((listed["wan22_5b"]["ready_modes"], listed["wan22_5b"]["missing_bytes"]), (["first_frame"], {"first_frame": 0}))
+        self.assertEqual((listed["wan22_14b"]["ready_modes"], listed["wan22_14b"]["missing_bytes"]), (["first_frame", "first_last"], {"first_frame": 0, "first_last": 0}))
         self.assertEqual(listed["scail2"]["ready_modes"], [])
         self.assertGreater(listed["scail2"]["missing_bytes"]["guided"], 1e10)
 
