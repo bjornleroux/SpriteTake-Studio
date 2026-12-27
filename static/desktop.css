@@ -145,12 +145,12 @@ a:hover { text-decoration-color: currentColor; }
 .small { min-height: var(--control-small); padding: 0 10px; font-size: var(--type-small); }
 
 /* Fields */
-:where(input:not([type=checkbox], [type=range], [type=file], [type=color]), select, textarea) {
+:where(input:not([type=checkbox], [type=radio], [type=range], [type=file], [type=color]), select, textarea) {
   width: 100%; min-width: 0; height: var(--control); padding: 0 10px; border: 0; border-radius: var(--radius);
   color: var(--text); background-color: var(--field); font: inherit; font-size: var(--type); font-weight: 400; line-height: 1.4; transition: background-color var(--quick);
 }
 :where(input, select, textarea):focus-visible { outline: 2px solid var(--focus); outline-offset: -1px; }
-:where(input:not([type=checkbox], [type=range], [type=color]), select, textarea):hover:not(:disabled) { background-color: var(--field-hover); }
+:where(input:not([type=checkbox], [type=radio], [type=range], [type=color]), select, textarea):hover:not(:disabled) { background-color: var(--field-hover); }
 :where(input, select, textarea):disabled { color: var(--text-off); cursor: default; }
 ::placeholder { color: var(--text-3); opacity: 1; }
 select {
@@ -178,6 +178,11 @@ input[type=checkbox]:checked { background-color: var(--mark); background-image: 
 input[type=checkbox]:checked:hover:not(:disabled) { background-color: #fff; }
 input[type=checkbox]:focus-visible { outline-offset: 2px; }
 input[type=checkbox]:disabled { opacity: .4; cursor: default; }
+input[type=radio] { width: 16px; height: 16px; margin: 0; flex: none; appearance: none; border: 0; border-radius: 50%; background: #4d4d4d; cursor: pointer; }
+input[type=radio]:hover:not(:disabled) { background: #636363; }
+input[type=radio]:checked { background: radial-gradient(circle, #1a1a1a 3px, var(--mark) 3.6px); }
+input[type=radio]:focus-visible { outline-offset: 2px; }
+input[type=radio]:disabled { opacity: .4; cursor: default; }
 
 /* A setting that is on or off is a switch */
 .toggle-control input[type=checkbox], .game-dialog input[type=checkbox] { position: relative; width: 30px; height: 18px; border-radius: 9px; background: #4d4d4d none; }
@@ -712,6 +717,12 @@ dialog::backdrop { background: #000000a8; }  /* Safari before 17.4 knows no vari
 .models-modes { margin: 6px 0 2px; display: grid; }
 .models-mode { min-height: 28px; display: flex; align-items: center; gap: 10px; color: var(--text); font-size: var(--type); }
 .models-mode small { margin-left: auto; text-align: right; font-variant-numeric: tabular-nums; }
+.models-versions { min-width: 0; margin: 6px 0 2px; padding: 0; display: grid; border: 0; }
+.models-versions legend { padding: 0; color: var(--text-2); font-size: var(--type-small); }
+.models-versions .models-mode { padding: 4px 0; }
+.models-versions .models-mode > small { flex: none; }
+.models-versions span > small { display: block; margin: 0; text-align: left; color: var(--text-3); font-size: var(--type-small); }
+.models-versions em { margin-left: 8px; color: var(--accent); font-size: var(--type-small); font-style: normal; }
 .models-mode.ready small { color: var(--ready); }
 label.models-mode, .models-agree { cursor: pointer; }
 .models-file { padding: 3px 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 14px; color: var(--text-2); font-size: var(--type-small); overflow-wrap: anywhere; }

@@ -22,6 +22,8 @@ HOST = "127.0.0.1"
 PORT = 8191
 BASE_URL = f"http://{HOST}:{PORT}"
 API_URL = f"{BASE_URL}/api"
+KEEP_FREE_GB = 2  # of graphics memory: H3 renders took up to four times as long on a completely full 32 GB card
+LARGE_CARD_GB = 24  # smaller cards need all of theirs, and ComfyUI keeps a little free by itself
 NOT_SET_UP = "ComfyUI is not set up yet. Open Models and choose the folder ComfyUI is installed in."
 
 _lock = Lock()
@@ -73,6 +75,8 @@ def launch_command(install: comfy_install.Install) -> list[str]:
         command += ["--fast", "fp16_accumulation"]
         if comfy_install.has_package(install, "sageattention"):  # ComfyUI stops at start-up without it
             command.append("--use-sage-attention")
+        if (comfy_install.gpu_gb() or 0) >= LARGE_CARD_GB and comfy_install.has_option(install, "--vram-headroom"):
+            command += ["--vram-headroom", str(KEEP_FREE_GB)]
     return command
 
 

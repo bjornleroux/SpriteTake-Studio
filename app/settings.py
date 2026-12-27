@@ -17,6 +17,7 @@ DEFAULTS = {
     "model_roots": [],      # extra folders laid out like ComfyUI/models
     "download_root": None,  # which models folder downloads go to; None = ComfyUI's own
     "pack": "minimax_h3",
+    "versions": {},         # pack id -> the smaller version picked for it; not there = the standard files
     "licences": {},         # pack id -> the licences accepted before a download, with the date
 }
 _lock = threading.RLock()

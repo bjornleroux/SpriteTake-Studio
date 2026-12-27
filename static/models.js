@@ -247,17 +247,37 @@
       if (!window.confirm(`Remove ${pack.name} from SpriteTake Studio? Its model files stay on your disk.`)) return;
       view = await call(`/pack/${encodeURIComponent(pack.id)}`, { method: 'DELETE' });
     });
-    const facts = [sizeOf(pack, files), pack.memory_gb && `Graphics memory: ${pack.memory_gb} GB suggested`].filter(Boolean);
+    const facts = [sizeOf(pack, files), !pack.versions.length && pack.memory_gb && `Graphics memory: ${pack.memory_gb} GB suggested`, !pack.versions.length && pack.minimum_gb && `Works on graphics cards from ${pack.minimum_gb} GB`].filter(Boolean);
     return h('article', { class: `models-pack${active ? ' active' : ''}`, 'data-pack': pack.id },
       h('header', {}, h('h4', {}, pack.name, pack.maker ? h('small', {}, ` by ${pack.maker}`) : null), use, get, remove || null),
       h('p', {}, pack.summary),
       facts.map((fact) => h('p', { class: 'models-note' }, fact)),
+      versionPart(pack),
       pack.comfyui_too_old ? h('p', { class: 'models-warning' }, `Needs ComfyUI ${pack.comfyui_min} or newer. Yours is ${view.comfy.version}.`) : null,
       h('div', { class: 'models-modes' }, modes.map(([name, mode]) => modeRow(pack, name, mode, open ? picked : null))),
       packProgress(pack),
       open && waiting.length && !fetching(pack) ? downloadPart(pack, files, picked) : null,
       licencePart(pack),
       h('details', { 'data-key': `files ${pack.id}` }, h('summary', {}, `Files (${pack.files.filter((file) => file.present).length} of ${pack.files.length} found)`), pack.files.map(fileRow)));
+  }
+
+  /** The same model in smaller files, for graphics cards with less memory. */
+  function versionPart(pack) {
+    if (!pack.versions.length) return null;
+    const card = view.gpu_gb;
+    const current = pack.versions.find((version) => version.id === pack.version);
+    const bySize = [...pack.versions].sort((a, b) => b.memory_gb - a.memory_gb);
+    const best = card && (bySize.find((version) => version.memory_gb <= card) || bySize.at(-1));
+    const row = (version) => {
+      const pick = h('input', { type: 'radio', name: `version-${pack.id}`, id: `version-${pack.id}-${version.id || 'standard'}`, checked: version.id === pack.version,
+        onchange: () => run(`version ${pack.id}`, async () => { view = await call('/version', { json: { pack: pack.id, version: version.id } }); chosen.delete(pack.id); testResult = null; }) });
+      return h('label', { class: 'models-mode' }, live(pick, () => { pick.disabled = Boolean(busy) || view.downloads.active; }),
+        h('span', {}, version.label, version === best ? h('em', {}, `Suggested for your ${card} GB card`) : null,
+          h('small', {}, [version.note, version.minimum_gb && `Works on graphics cards from ${version.minimum_gb} GB.`].filter(Boolean).join(' '))),
+        h('small', {}, !view.comfy.ready ? '' : version.complete ? 'Ready' : version.ready ? 'Ready for some features' : version.missing_bytes ? `${gb(version.missing_bytes)} to download` : 'Files missing'));
+    };
+    return h('fieldset', { class: 'models-versions' }, h('legend', {}, 'Version'), bySize.map(row),
+      card && current?.minimum_gb > card ? h('p', { class: 'models-warning' }, `Your graphics card has ${card} GB, so this version may stop before it is done.`) : null);
   }
 
   const licenceText = (licence) => h('p', { class: 'models-licence' }, h('strong', {}, link(licence.name, licence.url)), licence.summary ? `: ${licence.summary}` : '');

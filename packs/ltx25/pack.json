@@ -5,7 +5,6 @@
   "maker": "Lightricks",
   "engine": "workflow",
   "summary": "Animates your image, and can end on a second image. Downloading it needs a free Hugging Face account.",
-  "memory_gb": 24,
   "comfyui_min": "0.48.0",
   "render": {
     "size": 768,
@@ -26,6 +25,10 @@
       "summary": "Free to use, including in commercial games, for people and companies that earn less than $10 million a year. Larger companies need a paid licence. You may not remove hidden marks that show a clip was made by AI, and you must follow the laws on labelling AI content where you publish."
     }
   },
+  "memory_gb": 16,
+  "minimum_gb": 8,
+  "version_label": "8-bit",
+  "version_note": "The standard version.",
   "files": [
     {
       "key": "model",
@@ -62,6 +65,23 @@
       "size": 364866540,
       "sha256": "c52733d37f6a7fb7949c3dc0fb468c6cb2169e4d836983a73babb9f0d54837a5",
       "licence": "ltx"
+    }
+  ],
+  "versions": [
+    {
+      "id": "4bit",
+      "label": "4-bit",
+      "note": "A smaller file, with results close to 8-bit.",
+      "memory_gb": 8,
+      "minimum_gb": 8,
+      "files": {
+        "model": {
+          "name": "ltx-2.5-22b-distilled-transformer-w4a8.safetensors",
+          "url": "https://huggingface.co/JoaoZaokk/LTX-2.5-22B-distilled-W4A8-ConvRot/resolve/5155fbbdc9c57e15b98d543297a0553f3e97e531/ltx-2.5-22b-distilled-transformer-w4a8.safetensors",
+          "size": 12520267816,
+          "sha256": "df0c2f1350aa9c34d2c7417d82d29522f7cd35ab7758986b65f8bc08291e08ae"
+        }
+      }
     }
   ],
   "modes": {

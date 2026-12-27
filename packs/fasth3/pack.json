@@ -5,6 +5,7 @@
   "maker": "FastVideo",
   "engine": "workflow",
   "summary": "A faster eight-step version of MiniMax H3. Uses your image as a reference, a first frame, or both ends, and can follow a motion clip.",
+  "minimum_gb": 8,
   "comfyui_min": "0.48.0",
   "render": {
     "size": 768,

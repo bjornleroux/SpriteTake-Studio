@@ -23,6 +23,10 @@
       "summary": "The free licence does not cover using the model, or what you make with it, in the US, UK, EU or South Korea, not even for a hobby; apply to MiniMax for those. Elsewhere commercial use is free until your business sells over 20 million US dollars a year. Commercial products must show the name MiniMax H3, and anything you publish must say it is AI-made."
     }
   },
+  "memory_gb": 16,
+  "minimum_gb": 8,
+  "version_label": "8-bit",
+  "version_note": "The standard version.",
   "files": [
     {
       "key": "h3_ref_transformer",
@@ -95,6 +99,29 @@
       "size": 4531220608,
       "sha256": "890af58bb350f0c2f6c409b1c67ea8f4196654297d037769b72de1e6f504c612",
       "licence": "minimax_h3"
+    }
+  ],
+  "versions": [
+    {
+      "id": "6bit",
+      "label": "6-bit",
+      "note": "Smaller files for every feature, with results close to 8-bit.",
+      "memory_gb": 8,
+      "minimum_gb": 8,
+      "files": {
+        "h3_ref_transformer": {
+          "name": "minimax_h3_ref2va_pruned_w6a8.safetensors",
+          "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/7361244d1a5a44bb6d1b3e72b9b2fe3d7bba968e/diffusion_models/minimax_h3_ref2va_pruned_w6a8.safetensors",
+          "size": 15983746636,
+          "sha256": "ece96bbbce76670ec782de84acc888fd9d9b210bd2ab97c1957b39896734f9f1"
+        },
+        "h3_i2v_transformer": {
+          "name": "minimax_h3_fl2va_pruned_w6a8.safetensors",
+          "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/7361244d1a5a44bb6d1b3e72b9b2fe3d7bba968e/diffusion_models/minimax_h3_fl2va_pruned_w6a8.safetensors",
+          "size": 15983746636,
+          "sha256": "ac746a2e41628ab25afd44d2b22a7fab8d7e66cd07a01bf89ed9d74b0d3f0c35"
+        }
+      }
     }
   ],
   "modes": {

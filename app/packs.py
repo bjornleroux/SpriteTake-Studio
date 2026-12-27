@@ -9,7 +9,10 @@ licence), and one entry per mode. Built-in packs live in packs/, the user's own 
                             which node field takes the image, prompt, seed... Most ready-made models and
                             every workflow the user adds work this way.
 
-Modes: reference, first_frame, first_last, guided (motion clip), pose_control (H3 only)."""
+Modes: reference, first_frame, first_last, guided (motion clip), pose_control (H3 only).
+
+A pack may list `versions`: the same model compressed further, for cards with less memory. The one the
+user picked takes the place of the standard files everywhere: Pack.with_version()."""
 from __future__ import annotations
 
 import copy
@@ -70,6 +73,7 @@ class PackFile(_Model):
     sha256: str | None = Field(default=None, pattern=r"^[0-9a-f]{64}$")
     licence: str | None = None
     alternatives: list[str] = []  # other versions of the same file; one of these the user already has does as well
+    _stands_for: str | None = None  # the standard file's name, which the graphs use, when this is a picked version of it
 
     @field_validator("name", "alternatives")
     @classmethod
@@ -118,6 +122,24 @@ class Render(_Model):
         return sorted(set(value))
 
 
+class VersionFile(_Model):
+    name: str
+    url: str
+    size: int = Field(gt=0)
+    sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
+    licence: str | None = None  # None: the same as the standard file's
+
+
+class Version(_Model):
+    """The same model in other files. Only what differs from the standard files is listed."""
+    id: str = Field(pattern=r"^[a-z0-9_-]{1,40}$")
+    label: str = Field(min_length=1, max_length=60)
+    note: str = Field(default="", max_length=300)
+    memory_gb: int = Field(gt=0)  # suggested for graphics cards from this size
+    minimum_gb: int | None = Field(default=None, gt=0)  # the smallest graphics card it was seen to work on
+    files: dict[str, VersionFile] = Field(min_length=1)  # a file key of the pack -> what to load instead
+
+
 class Pack(_Model):
     format: Literal[1]
     id: str = Field(pattern=r"^[a-z0-9][a-z0-9_-]{1,59}$")
@@ -126,13 +148,18 @@ class Pack(_Model):
     maker: str = Field(default="", max_length=60)
     summary: str = ""
     memory_gb: int | None = Field(default=None, gt=0)  # graphics memory it runs comfortably in
+    minimum_gb: int | None = Field(default=None, gt=0)  # the smallest graphics card it was seen to work on
     comfyui_min: str | None = None
     render: Render = Render()
     prompt_style: Literal["h3", "plain"] = "plain"
     licences: dict[str, Licence] = {}
     files: list[PackFile] = []
+    version_label: str = Field(default="Standard", max_length=60)
+    version_note: str = Field(default="", max_length=300)
+    versions: list[Version] = []
     modes: dict[Literal["reference", "first_frame", "first_last", "guided", "pose_control", "prepare"], Mode]
     _folder: Path | None = None
+    _version: str = ""  # the picked version, "" for the standard files
 
     @model_validator(mode="after")
     def consistent(self):
@@ -142,6 +169,13 @@ class Pack(_Model):
         for file in self.files:
             if file.licence and file.licence not in self.licences:
                 raise ValueError(f"{file.name} names a licence that is not listed.")
+        if len({v.id for v in self.versions}) != len(self.versions):
+            raise ValueError("Two versions share an id.")
+        for version in self.versions:
+            if unknown := set(version.files) - set(keys):
+                raise ValueError(f"Version {version.id} replaces files that are not listed: {', '.join(sorted(unknown))}.")
+            for key in version.files:
+                self._replacement(version, self.file(key))  # its name, link and licence are checked like any other file's
         for name, mode in self.modes.items():
             if unknown := set(mode.files) - set(keys):
                 raise ValueError(f"Mode {name} needs files that are not listed: {', '.join(sorted(unknown))}.")
@@ -164,6 +198,24 @@ class Pack(_Model):
 
     def file(self, key: str) -> PackFile:
         return next(f for f in self.files if f.key == key)
+
+    def _replacement(self, version: Version, file: PackFile) -> PackFile:
+        own = version.files[file.key]
+        if own.licence and own.licence not in self.licences:
+            raise ValueError(f"{own.name} names a licence that is not listed.")
+        made = PackFile(key=file.key, folder=file.folder, **own.model_dump() | {"licence": own.licence or file.licence})
+        made._stands_for = file.name
+        return made
+
+    def with_version(self, chosen: str | None) -> Pack:
+        """This pack with the files of one of its versions. An unknown version, such as one that was dropped, is the standard."""
+        version = next((v for v in self.versions if v.id == chosen), None)
+        if version is None:
+            return self
+        pack = self.model_copy(update={"memory_gb": version.memory_gb, "minimum_gb": version.minimum_gb,
+                                       "files": [self._replacement(version, f) if f.key in version.files else f for f in self.files]})
+        pack._version = version.id
+        return pack
 
     def missing(self, mode: str) -> list[PackFile]:
         return [f for f in map(self.file, self.modes[mode].files) if f.locate() is None]
@@ -191,7 +243,7 @@ class Pack(_Model):
         """The pack's workflow with this render's image, prompt, seed and sizes filled in. values["words"]: subjects.words()."""
         spec = self.modes[mode]
         graph = json.loads((self._folder / spec.graph).read_text(encoding="utf-8"))
-        instead = {f.name: path.name for f in map(self.file, spec.files) if f.alternatives and (path := f.locate())}
+        instead = {f._stands_for or f.name: (f.locate() or Path(f.name)).name for f in map(self.file, spec.files)}
         said = {f"{{{key}}}": word for key, word in (values.get("words") or words("character")).items()}
         for node in graph.values():
             for key, value in node["inputs"].items():
@@ -228,7 +280,7 @@ _cache: dict[Path, tuple[int, Pack]] = {}
 
 def all_packs() -> tuple[list[Pack], list[dict]]:
     """Every readable pack, built-in first, and a note for each one that is not."""
-    packs, problems = [], []
+    packs, problems, picked = [], [], _picked()
     for base in (BUILTIN_DIR, USER_DIR):
         for path in sorted(base.glob("*/pack.json")) if base.is_dir() else []:
             try:
@@ -238,10 +290,22 @@ def all_packs() -> tuple[list[Pack], list[dict]]:
                 pack = _cache[path][1]
                 if any(p.id == pack.id for p in packs):
                     raise PackError("Another pack already uses this name.")
-                packs.append(pack)
+                packs.append(pack.with_version(picked.get(pack.id)))
             except (OSError, ValueError) as exc:
                 problems.append({"pack": path.parent.name, "problem": _plain(exc)})
     return packs, problems
+
+
+def _picked() -> dict[str, str]:
+    """pack id -> the version the user picked."""
+    stored = settings.load()["versions"]
+    return stored if isinstance(stored, dict) else {}
+
+
+def loaded_name(name: str) -> str:
+    """The file to load for one of MiniMax H3's standard files: its graphs are built in Python, not by Pack.graph()."""
+    file = next((f for f in get(H3).files if f._stands_for == name), None)
+    return file.name if file else name
 
 
 def _plain(exc: Exception) -> str:
@@ -288,14 +352,24 @@ def describe(pack: Pack) -> dict:
         needed = [state[key] for key in mode.files if not state[key]["present"]]
         modes[name] = {"label": mode.label, "files": mode.files, "ready": not needed, "missing": [f["key"] for f in needed],
                        "missing_bytes": sum(f["size"] or 0 for f in needed)}
+    versions = []
+    for version in [None, *pack.versions] if pack.versions else []:
+        # The standard files come from the pack as it was read: `pack` may already hold a version's.
+        same = _cache[pack._folder / "pack.json"][1].with_version(version.id if version else None)
+        there = {f.key: f.locate() is not None for f in same.files}
+        versions.append({"id": same._version, "label": version.label if version else pack.version_label,
+                         "note": version.note if version else pack.version_note, "memory_gb": same.memory_gb, "minimum_gb": same.minimum_gb,
+                         "ready": any(all(there[key] for key in mode.files) for mode in same.modes.values()),
+                         "complete": all(there.values()),
+                         "missing_bytes": min(sum(f.size or 0 for f in map(same.file, mode.files) if not there[f.key]) for mode in same.modes.values())})
     install = comfy_install.current()
     old = bool(install and pack.comfyui_min and install.version
                and comfy_install.version_tuple(install.version) < comfy_install.version_tuple(pack.comfyui_min))
     return {"id": pack.id, "name": pack.name, "maker": pack.maker, "summary": pack.summary,
-            "memory_gb": pack.memory_gb, "builtin": pack.builtin,
+            "memory_gb": pack.memory_gb, "minimum_gb": pack.minimum_gb, "builtin": pack.builtin,
             "video": pack.video, "engine": pack.engine, "render": pack.render.model_dump(), "comfyui_min": pack.comfyui_min,
             "comfyui_too_old": old, "licences": {k: v.model_dump() for k, v in pack.licences.items()},
-            "files": files, "modes": modes}
+            "files": files, "modes": modes, "version": pack._version, "versions": versions}
 
 
 class ModelPaths(dict):
@@ -303,14 +377,15 @@ class ModelPaths(dict):
     so a finished download or a changed ComfyUI folder counts at once."""
 
     def __init__(self):
-        super().__init__({f.key: None for pack in (H3, QWEN) for f in _read(BUILTIN_DIR / pack).files})
-        self._files = {f.key: f for pack in (H3, QWEN) for f in _read(BUILTIN_DIR / pack).files}
+        self._packs = {f.key: pack for pack in (_read(BUILTIN_DIR / name) for name in (H3, QWEN)) for f in pack.files}
+        super().__init__(dict.fromkeys(self._packs))
 
     def __getitem__(self, key):
         override = super().__getitem__(key)
         if override is not None:
             return override
-        file = self._files[key]
+        pack = self._packs[key]
+        file = pack.with_version(_picked().get(pack.id)).file(key)
         root = comfy_install.download_root() or Path("models")
         return comfy_install.find(file.folder, file.name) or root / file.folder / file.name
 

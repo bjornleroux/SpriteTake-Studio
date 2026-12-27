@@ -26,7 +26,7 @@ SpriteTake Studio is the workspace. It includes no AI models: it runs the video 
    On a Mac (not tested yet), use `python3 -m venv .venv`, then `.venv/bin/python -m pip install -r requirements.txt`, start it with `.venv/bin/python -m app.main` and open the address it prints (normally `http://127.0.0.1:7865`).
 4. Double-click `Start SpriteTake Studio.cmd`. If Windows warns that it comes from the internet or an unknown publisher, that is because the file is not signed; choose to run it. The **Models** screen opens by itself the first time:
    - **ComfyUI**: choose the folder it found, or browse to it. **Test ComfyUI** starts it and checks that it can run the chosen model.
-   - **Models**: say what you want to do, and pick one of the models listed for it. Each one shows its maker, features, file size and licence, and for some models the suggested graphics memory. Models whose files you already have are listed first.
+   - **Models**: say what you want to do, and pick one of the models listed for it. Each one shows its maker, features, file size and licence, and for some models the suggested graphics memory or a choice of versions. Models whose files you already have are listed first.
 
 Downloads go into a models folder you choose. SpriteTake Studio skips files you already have, never overwrites or deletes a model file, continues a download that was interrupted, and checks each finished file against its published checksum.
 
@@ -42,7 +42,6 @@ A pack describes one model: its files, its licences and what it can do. SpriteTa
 | FastH3 | Yes, also as a reference | Yes | Yes | about 41 GB for one feature, 63 GB for all |
 | Wan 2.2 14B | Yes | Yes | | 38 GB |
 | Wan 2.2 5B | Yes | | | 18 GB |
-| HunyuanVideo 1.5 | Yes | | | 22 GB |
 | LTX 2.3 | Yes | Yes | | 39 GB |
 | LTX 2.5 | Yes | Yes | | 39 GB, and a free Hugging Face account |
 | SCAIL-2 | | | Yes | 29 GB |
@@ -50,6 +49,12 @@ A pack describes one model: its files, its licences and what it can do. SpriteTa
 | Qwen Image Edit 2511 | Turns the character or object to face a chosen direction before animating | | | 31 GB |
 
 Some packs share files, so a second one is often a smaller download. SpriteTake Studio was built with MiniMax H3.
+
+**Graphics cards with 8 or 16 GB.** MiniMax H3, FastH3 and LTX 2.5 were rendered with graphics memory limited to what cards of 8 GB leave free, on a computer with a faster card. A real card of that size takes longer.
+
+**Smaller versions.** Some models come in more than one version: the same model, compressed further into smaller files. Pick one under **Version** on the model's card. SpriteTake Studio suggests one for your graphics card, and shows the smallest card each version works on. A smaller version is a smaller download and leaves less to load for every render, but its pictures can differ more from the original model's. Your choice is used for downloads and for every render, and you can switch back at any time.
+
+ComfyUI keeps the part of a model that does not fit on the graphics card in the computer's memory, or reads it from the disk. On a small card, a fast SSD for the model files therefore saves the most time. On cards of 24 GB and more, SpriteTake Studio asks ComfyUI to keep 2 GB free, because some renders took much longer when the card was completely full.
 
 To use a model that is not listed, build an image-to-video workflow in ComfyUI that ends in **Save Video**, check that it works there, export it with **Workflow → Export (API)**, and drop the file on **Add your own model**. Your packs are stored in `data/packs/`. In-betweens, transitions and Kimodo motions need MiniMax H3's files whichever pack is chosen.
 

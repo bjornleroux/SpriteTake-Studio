@@ -5,6 +5,7 @@ ComfyUI itself would search (its models folder and its extra_model_paths.yaml) p
 added in SpriteTake Studio, which are passed to ComfyUI at launch."""
 from __future__ import annotations
 
+import functools
 import json
 import os
 import platform
@@ -183,6 +184,13 @@ def gpu() -> str | None:
         return None
 
 
+@functools.lru_cache(maxsize=1)
+def gpu_gb() -> int | None:
+    """The graphics card's memory, to suggest a model version that fits. None when it is not known."""
+    found = re.search(r", (\d+) GB$", gpu() or "")
+    return int(found[1]) if found else None
+
+
 # -------------------------------------------------------------- model folders
 
 def model_roots() -> list[Path]:
@@ -296,3 +304,11 @@ def has_package(install: Install, name: str) -> bool:
     """Whether ComfyUI's Python has a package, judged from its site-packages folder."""
     base = install.python.parent.parent if install.python.parent.name in {"Scripts", "bin"} else install.python.parent
     return any((site / name).is_dir() for site in (base / "Lib" / "site-packages", *base.glob("lib/python*/site-packages")))
+
+
+def has_option(install: Install, name: str) -> bool:
+    """Whether this ComfyUI knows a start-up option. It refuses to start with one it does not know."""
+    try:
+        return f'"{name}"' in (install.root / "comfy" / "cli_args.py").read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return False

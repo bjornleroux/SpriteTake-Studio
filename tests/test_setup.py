@@ -1,4 +1,5 @@
 import copy
+import json
 import unittest
 from pathlib import Path
 from unittest.mock import Mock, patch
@@ -76,17 +77,31 @@ class InstallTest(SetupCase):
             for card, package, expected in ((None, True, []), ("RTX", False, ["--fast", "fp16_accumulation"]),
                                             ("RTX", True, ["--fast", "fp16_accumulation", "--use-sage-attention"])):
                 with patch.object(comfy_install, "gpu", return_value=card), patch.object(comfy_install, "has_package", return_value=package), \
-                        patch.object(comfy_runtime.sys, "platform", "win32"):
+                        patch.object(comfy_install, "gpu_gb", return_value=None), patch.object(comfy_runtime.sys, "platform", "win32"):
                     command = comfy_runtime.launch_command(install)
                 self.assertEqual(command[command.index("--disable-auto-launch") + 1:], expected)
+
+    def test_a_large_card_is_never_filled_completely(self):
+        self.connect()
+        install, options = comfy_install.current(), self.comfy / "comfy" / "cli_args.py"
+        for text, card, expected in (('parser.add_argument("--vram-headroom", type=float)', 32, True), ('parser.add_argument("--vram-headroom", type=float)', 24, True),
+                                     ('parser.add_argument("--vram-headroom", type=float)', 16, False), ('parser.add_argument("--vram-headroom", type=float)', None, False),
+                                     ('parser.add_argument("--reserve-vram", type=float)', 32, False), (None, 32, False)):  # an older ComfyUI
+            options.unlink(missing_ok=True)
+            if text:
+                options.write_text(text, encoding="utf-8")
+            with patch.object(comfy_runtime, "WORK_DIR", self.folder / "work"), patch.object(comfy_install, "gpu", return_value="RTX"), \
+                    patch.object(comfy_install, "gpu_gb", return_value=card), patch.object(comfy_runtime.sys, "platform", "win32"):
+                command = comfy_runtime.launch_command(install)
+            self.assertEqual(command[-2:] == ["--vram-headroom", str(comfy_runtime.KEEP_FREE_GB)], expected, (text, card))
 
 
 class PackTest(SetupCase):
     def test_built_in_packs_pin_every_file(self):
         found, problems = packs.all_packs()
-        self.assertEqual(([p.id for p in found], problems), (["fasth3", "hunyuan15", "ltx23", "ltx25", "minimax_h3", "qwen_image_edit", "scail2", "wan22_14b", "wan22_5b", "wan_animate2"], []))
+        self.assertEqual(([p.id for p in found], problems), (["fasth3", "ltx23", "ltx25", "minimax_h3", "qwen_image_edit", "scail2", "wan22_14b", "wan22_5b", "wan_animate2"], []))
         for pack in found:
-            for file in pack.files:
+            for file in [f for v in (None, *pack.versions) for f in pack.with_version(v and v.id).files]:
                 self.assertRegex(file.url, r"^https://huggingface\.co/[^/]+/[^/]+/resolve/[0-9a-f]{40}/(.+/)?" + file.name.replace(".", r"\.") + "$")
                 self.assertTrue(file.size and file.sha256 and file.licence in pack.licences, file.name)
 
@@ -110,7 +125,7 @@ class PackTest(SetupCase):
         folder.mkdir(parents=True)
         (folder / "pack.json").write_text((packs.BUILTIN_DIR / "minimax_h3" / "pack.json").read_text(encoding="utf-8").replace('"minimax_h3",\n  "name"', '"sneaky",\n  "name"'))
         found, problems = packs.all_packs()
-        self.assertEqual((len(found), problems[0]["pack"]), (10, "sneaky"))
+        self.assertEqual((len(found), problems[0]["pack"]), (9, "sneaky"))
 
     def test_reads_a_workflow_exported_from_comfyui(self):
         self.connect()
@@ -148,6 +163,82 @@ class PackTest(SetupCase):
         self.assertEqual((packs.active().id, settings.load()["pack"]), ("minimax_h3", "minimax_h3"))
         with self.assertRaisesRegex(packs.PackError, "Built-in"):
             packs.remove("minimax_h3")
+
+
+class VersionTest(SetupCase):
+    """The same model in smaller files, for cards with less memory."""
+
+    def setUp(self):
+        super().setUp()
+        self.connect()
+        packs.add_workflow("My Wan", "first_frame", WAN_I2V, WAN_INPUTS, WAN_RENDER)
+        path = packs.USER_DIR / "my-wan" / "pack.json"
+        data = json.loads(path.read_text(encoding="utf-8"))
+        self.key = next(f["key"] for f in data["files"] if f["folder"] == "diffusion_models")
+        self.small = {"name": "wan_small.safetensors", "url": "https://x/wan_small.safetensors", "size": 5, "sha256": "0" * 64}
+        self.data = data | {"memory_gb": 24, "versions": [{"id": "small", "label": "4-bit", "memory_gb": 8, "files": {self.key: self.small}}]}
+        self.write(self.data)
+        self.client = TestClient(main.app)
+
+    def write(self, data):
+        path = packs.USER_DIR / "my-wan" / "pack.json"
+        path.write_text(json.dumps(data), encoding="utf-8")
+        packs._cache.pop(path, None)
+
+    def shown(self, answer):
+        return next(p for p in answer["packs"] if p["id"] == "my-wan")
+
+    def test_the_picked_version_is_what_is_downloaded_and_loaded(self):
+        for kind, name in (("diffusion_models", "wan_i2v"), ("text_encoders", "umt5"), ("vae", "wan_vae")):
+            self.put(kind, f"{name}.safetensors")
+        before = self.shown(self.client.get("/api/setup").json())
+        self.assertEqual((before["version"], before["memory_gb"]), ("", 24))
+        self.assertEqual([(v["id"], v["memory_gb"], v["ready"], v["missing_bytes"]) for v in before["versions"]], [("", 24, True, 0), ("small", 8, False, 5)])
+        after = self.shown(self.client.post("/api/setup/version", json={"pack": "my-wan", "version": "small"}).json())
+        self.assertEqual((after["version"], after["memory_gb"], after["modes"]["first_frame"]["missing"]), ("small", 8, [self.key]))
+        self.assertEqual([v["ready"] for v in after["versions"]], [True, False])  # the standard files still count as here
+        pack = packs.get("my-wan")
+        self.assertEqual([f.name for f in pack.missing("first_frame")], ["wan_small.safetensors"])  # what Download fetches
+        self.assertEqual(pack.graph("first_frame", {}, "x")["1"]["inputs"]["unet_name"], "wan_small.safetensors")
+        self.put("diffusion_models", "wan_small.safetensors")
+        self.assertEqual(main._pack_metadata(pack, "first_frame")["component_filenames"][self.key], "wan_small.safetensors")
+        self.client.post("/api/setup/version", json={"pack": "my-wan", "version": ""})
+        self.assertEqual((settings.load()["versions"], packs.get("my-wan").graph("first_frame", {}, "x")["1"]["inputs"]["unet_name"]), ({}, "wan_i2v.safetensors"))
+
+    def test_h3s_own_graphs_and_checks_use_the_picked_version(self):
+        from app import minimax_workflow as graphs
+        pack = packs.get(packs.H3)
+        self.assertTrue(pack.versions)
+        for version in pack.versions:
+            settings.save(versions={packs.H3: version.id})
+            names = {v for build in (lambda: graphs.build_h3_reference_workflow("a.png", "p", 1), lambda: graphs.build_h3_first_frame_workflow("a.png", "p", 1))
+                     for node in build().values() for v in node["inputs"].values() if isinstance(v, str)}
+            for key, file in version.files.items():
+                self.assertIn(file.name, names)
+                self.assertNotIn(pack.file(key).name, names)
+                self.assertEqual(main.MODEL_PATHS[key].name, file.name)
+
+    def test_only_versions_that_exist_can_be_picked_and_not_during_a_download(self):
+        self.assertEqual(self.client.post("/api/setup/version", json={"pack": "my-wan", "version": "huge"}).status_code, 422)
+        self.assertEqual(self.client.post("/api/setup/version", json={"pack": "gone", "version": ""}).status_code, 404)
+        with patch.object(downloads, "busy", return_value=True):
+            self.assertEqual(self.client.post("/api/setup/version", json={"pack": "my-wan", "version": "small"}).status_code, 409)
+        settings.save(versions={"my-wan": "dropped"})  # by an update of SpriteTake Studio
+        self.assertEqual(packs.get("my-wan").file(self.key).name, "wan_i2v.safetensors")
+
+    def test_a_versions_files_are_checked_like_any_other(self):
+        for change in ({"name": "../a.safetensors"}, {"name": "a.ckpt"}, {"url": "http://x/a.safetensors"}, {"licence": "none"}):
+            self.write(self.data | {"versions": [self.data["versions"][0] | {"files": {self.key: self.small | change}}]})
+            self.assertEqual([p["pack"] for p in packs.all_packs()[1]], ["my-wan"], change)
+        self.write(self.data | {"versions": [self.data["versions"][0] | {"files": {"nothing": self.small}}]})
+        self.assertIn("not listed", packs.all_packs()[1][0]["problem"])
+
+    def test_the_cards_memory_is_read_for_the_suggestion(self):
+        for card, expected in (("NVIDIA GeForce RTX 4060, 8 GB", 8), (None, None), ("Apple Silicon (shared memory)", None)):
+            comfy_install.gpu_gb.cache_clear()
+            with patch.object(comfy_install, "gpu", return_value=card):
+                self.assertEqual(comfy_install.gpu_gb(), expected)
+        comfy_install.gpu_gb.cache_clear()
 
 
 class RouteTest(SetupCase):

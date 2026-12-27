@@ -1,6 +1,7 @@
 """MiniMax H3 graphs for the user's ComfyUI, built only from nodes that ComfyUI ships with."""
 from __future__ import annotations
 
+from .packs import loaded_name
 
 H3_REF_TRANSFORMER = "minimax_h3_ref2va_pruned_int8_convrot.safetensors"
 H3_I2V_TRANSFORMER = "minimax_h3_fl2va_pruned_int8_convrot.safetensors"
@@ -25,7 +26,7 @@ def _base_workflow(
         # The compute dtype stays on ComfyUI's model-aware default: forcing the INT8 ConvRot
         # checkpoints to fp16 can produce non-finite latents on Blackwell, which decode to an
         # all-black video. fp16 accumulation is safe; comfy_runtime turns it on at launch.
-        "1": {"class_type": "UNETLoader", "inputs": {"unet_name": transformer, "weight_dtype": "default"}},
+        "1": {"class_type": "UNETLoader", "inputs": {"unet_name": loaded_name(transformer), "weight_dtype": "default"}},
         "2": {
             "class_type": "EasyCache",
             "inputs": {

@@ -38,6 +38,11 @@ class PackRequest(Request):
     pack: str = Field(max_length=60)
 
 
+class VersionRequest(Request):
+    pack: str = Field(max_length=60)
+    version: str = Field(max_length=40)  # "" for the standard files
+
+
 class DownloadRequest(Request):
     pack: str = Field(max_length=60)
     modes: list[str] = Field(min_length=1, max_length=10)
@@ -97,7 +102,7 @@ def install_setup_routes(app, generation_lock) -> None:
                       "version": install.version if install else None, "running": comfy_runtime.port_open(),
                       "moved": bool(chosen["comfy_root"] and install is None)},
             "model_roots": roots, "download_root": str(target) if target else None,
-            "active_pack": packs.active().id, "packs": [packs.describe(p) for p in listed], "pack_problems": problems,
+            "gpu_gb": comfy_install.gpu_gb(), "active_pack": packs.active().id, "packs": [packs.describe(p) for p in listed], "pack_problems": problems,
             "licences_accepted": chosen["licences"], "downloads": downloads.snapshot(),
         }
 
@@ -172,6 +177,22 @@ def install_setup_routes(app, generation_lock) -> None:
         if not pack.video:
             raise HTTPException(422, f"{pack.name} prepares images; it does not make videos.")
         settings.save(pack=pack.id)
+        return overview()
+
+    @app.post("/api/setup/version")
+    def choose_version(request: VersionRequest):
+        """Use another version of a model: the same model in smaller or larger files."""
+        idle()
+        if downloads.busy():
+            raise HTTPException(409, "Wait for the download to finish or cancel it first.")
+        try:
+            pack = packs.get(request.pack)
+        except packs.PackError as exc:
+            raise HTTPException(404, str(exc)) from exc
+        if request.version and request.version not in {v.id for v in pack.versions}:
+            raise HTTPException(422, f"{pack.name} has no version called {request.version}.")
+        others = {key: value for key, value in settings.load()["versions"].items() if key != pack.id}
+        settings.save(versions=others | ({pack.id: request.version} if request.version else {}))
         return overview()
 
     @app.post("/api/setup/download")
