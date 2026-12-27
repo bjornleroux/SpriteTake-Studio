@@ -13,7 +13,7 @@ For AI assistants asked to install SpriteTake Studio on someone's computer. The 
 1. Download the repository into the chosen folder.
 2. In that folder, make a Python environment called `.venv` and install the packages in it. Never install them into ComfyUI's Python or the system's Python.
    - Windows: `py -3.13 -m venv .venv`, then `.venv\Scripts\python -m pip install -r requirements-desktop.txt`. Use the number of an installed version from 3.11 to 3.14.
-   - Mac (not tested yet): `python3 -m venv .venv`, then `.venv/bin/python -m pip install -r requirements.txt`
+   - Mac: `python3 -m venv .venv`, then `.venv/bin/python -m pip install -r requirements.txt`
 3. Start it from that folder.
    - Windows: `powershell -ExecutionPolicy Bypass -File .\start.ps1`
    - Mac: `.venv/bin/python -m app.main`, which keeps running in that terminal

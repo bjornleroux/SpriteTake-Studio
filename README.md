@@ -6,7 +6,7 @@ SpriteTake Studio turns a picture or a video into game-ready sprites: transparen
 2. Pick the frames you want. The background is removed and the subject kept steady.
 3. Export the sprites, or a finished character for Unity.
 
-SpriteTake Studio was called Sprite Studio until December 2026. File formats (`sprite-studio-character/1`), the MCP settings key and tool names (`sprite-studio`, `sprite_studio_status`), environment variables (`SPRITE_STUDIO_…`), the Unity package id and the settings folder keep the old name, so existing files, games and setups go on working.
+File formats, settings and tool names use the short name `sprite-studio`.
 
 ## Set up
 
@@ -23,7 +23,7 @@ SpriteTake Studio is the workspace. It includes no AI models: it runs the video 
 
    With another version, put its number in place of 3.13.
 
-   On a Mac (not tested yet), use `python3 -m venv .venv`, then `.venv/bin/python -m pip install -r requirements.txt`, start it with `.venv/bin/python -m app.main` and open the address it prints (normally `http://127.0.0.1:7865`).
+   On a Mac, use `python3 -m venv .venv`, then `.venv/bin/python -m pip install -r requirements.txt`, start it with `.venv/bin/python -m app.main` and open the address it prints (normally `http://127.0.0.1:7865`).
 4. Double-click `Start SpriteTake Studio.cmd`. If Windows warns that it comes from the internet or an unknown publisher, that is because the file is not signed; choose to run it. The **Models** screen opens by itself the first time:
    - **ComfyUI**: choose the folder it found, or browse to it. **Test ComfyUI** starts it and checks that it can run the chosen model.
    - **Models**: say what you want to do, and pick one of the models listed for it. Each one shows its maker, features, file size and licence, and for some models the suggested graphics memory or a choice of versions. Models whose files you already have are listed first.
@@ -70,15 +70,15 @@ A pack describes one model: its files, its licences and what it can do. SpriteTa
 | Wan Animate 2 | | | Yes | 25 GB |
 | Qwen Image Edit 2511 | Turns the character or object to face a chosen direction before animating | | | 31 GB |
 
-Some packs share files, so a second one is often a smaller download. SpriteTake Studio was built with MiniMax H3.
+Some packs share files, so a second one is often a smaller download.
 
 **Smaller versions.** Some models come in more than one version: the same model, compressed further into smaller files. Pick one under **Version** on the model's card. SpriteTake Studio suggests one for your graphics card, and shows the smallest card each version works on. A smaller version is a smaller download and leaves less to load for every render, but its pictures can differ more from the original model's. Your choice is used for downloads and for every render, and you can switch back at any time.
 
-ComfyUI keeps the part of a model that does not fit on the graphics card in the computer's memory, or reads it from the disk. On a small card, a fast SSD for the model files therefore saves the most time. On cards of 24 GB and more, SpriteTake Studio asks ComfyUI to keep 2 GB free, because some renders took much longer when the card was completely full.
+ComfyUI keeps the part of a model that does not fit on the graphics card in the computer's memory, or reads it from the disk. On a small card, a fast SSD for the model files therefore saves the most time. On cards of 24 GB and more, SpriteTake Studio asks ComfyUI to keep 2 GB free, so that renders do not slow down on a full card.
 
 To use a model that is not listed, build an image-to-video workflow in ComfyUI that ends in **Save Video**, check that it works there, export it with **Workflow → Export (API)**, and drop the file on **Add your own model**. Your packs are stored in `data/packs/`. In-betweens, transitions and Kimodo motions need MiniMax H3's files whichever pack is chosen.
 
-ComfyUI has to be on the same computer for now.
+ComfyUI has to be on the same computer.
 
 ## Working modes
 
