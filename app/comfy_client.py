@@ -69,16 +69,39 @@ def upload_image(path: Path) -> str:
     return f"{subfolder}/{result['name']}".lstrip("/")
 
 
+MODEL_FILES = (".safetensors", ".sft", ".gguf", ".ckpt", ".pt", ".pth", ".bin")
+_loaded: frozenset[str] | None = None  # the model files of the last workflow, while they may still be in memory
+
+
+def _model_files(workflow: dict) -> frozenset[str]:
+    return frozenset(value for node in workflow.values() for value in node.get("inputs", {}).values()
+                     if isinstance(value, str) and value.lower().endswith(MODEL_FILES))
+
+
+def make_room(workflow: dict) -> bool:
+    """Unload what an earlier render left in memory, unless this workflow uses exactly the same model files:
+    those stay, so the next render with them starts sooner. True when it unloaded."""
+    if _loaded and _loaded == _model_files(workflow):
+        return False
+    free_memory()
+    return True
+
+
 def queue_prompt(workflow: dict) -> str:
+    global _loaded
     ensure_running()
+    _loaded = None
     result = _request_json("/prompt", {"prompt": localise(workflow), "client_id": uuid.uuid4().hex})
     if "prompt_id" not in result:
         raise ComfyJobError(f"ComfyUI rejected the workflow: {result}")
+    _loaded = _model_files(workflow)
     return str(result["prompt_id"])
 
 
 def free_memory(timeout: float = 120.0) -> None:
     """Ask the private Comfy backend to unload the current model before the next stage."""
+    global _loaded
+    _loaded = None
     ensure_running()
     data = json.dumps({"unload_models": True, "free_memory": True}).encode("utf-8")
     request = urllib.request.Request(
@@ -96,6 +119,7 @@ def free_memory(timeout: float = 120.0) -> None:
 
 
 def wait_for_prompt(prompt_id: str, timeout: float = 3600.0) -> dict:
+    global _loaded
     deadline = time.monotonic() + timeout
     while time.monotonic() < deadline:
         history = _request_json(f"/history/{prompt_id}", timeout=30)
@@ -103,10 +127,12 @@ def wait_for_prompt(prompt_id: str, timeout: float = 3600.0) -> dict:
             job = history[prompt_id]
             status = job.get("status", {})
             if status.get("status_str") == "error" or not status.get("completed", True):
+                _loaded = None  # it may have run out of memory: the next render starts clean
                 messages = status.get("messages", [])
                 raise ComfyJobError(f"ComfyUI generation failed: {messages[-1] if messages else status}")
             return job
         time.sleep(1.0)
+    _loaded = None
     raise ComfyJobError(f"ComfyUI generation timed out after {timeout / 60:.0f} minutes.")
 
 

@@ -31,7 +31,7 @@ class Afterwards(SetupCase):
         model.write_bytes(b"x")
         self.uploads, self.render = {}, None
         for name, value in (("JOBS_DIR", self.jobs), ("DATA_DIR", data), ("MODEL_PATHS", {key: model for key in main.MODEL_PATHS}),
-                            ("ensure_comfy_running", lambda: None), ("free_memory", lambda *a, **k: None), ("upload_image", self.upload),
+                            ("ensure_comfy_running", lambda: None), ("make_room", lambda *a, **k: None), ("upload_image", self.upload),
                             ("queue_prompt", lambda graph: "id"), ("wait_for_prompt", lambda prompt_id: {}), ("download_generated_video", self.video)):
             patcher = patch.object(main, name, value)
             patcher.start()

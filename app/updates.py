@@ -10,7 +10,7 @@ import threading
 import time
 import urllib.request
 
-VERSION = "0.2.3"
+VERSION = "0.2.4"
 REPOSITORY = "bjornleroux/SpriteTake-Studio"
 LATEST_URL = f"https://api.github.com/repos/{REPOSITORY}/releases/latest"
 HEADERS = {"User-Agent": "SpriteTake-Studio", "Accept": "application/vnd.github+json"}

@@ -40,6 +40,7 @@ from .comfy_client import (
     download_generated_image,
     download_generated_video,
     free_memory,
+    make_room,
     queue_prompt,
     upload_image,
     wait_for_prompt,
@@ -603,14 +604,10 @@ def _generate_and_process(
             qwen_history = wait_for_prompt(qwen_prompt_id)
             qwen_raw_path = download_generated_image(qwen_history, job_dir / "qwen_prepared_raw.png")
             normalize_reference(qwen_raw_path, prepared_path, render_size, background=canvas, **(framing or {}))
-            update_activity("unloading", f"Qwen preparation finished. Unloading Qwen before {model_name} starts.")
-            free_memory()
         else:
             shutil.copy2(normalized_path, prepared_path)
         update_activity("uploading", "Uploading the prepared high-resolution reference to local ComfyUI.")
         uploaded_name = upload_image(prepared_path)
-        update_activity("unloading", f"Freeing other models before loading {model_name}.")
-        free_memory()
         update_activity("building", f"Building the {model_name} {conditioning_mode.replace('_', '-')} workflow.")
         if pack:
             ends = {"last_image": upload_image(prepared_last) if last_frame_path else uploaded_name} if pack_mode == "first_last" else {}
@@ -667,6 +664,8 @@ def _generate_and_process(
             "subject": subject, "subject_name": subject_name, "vanishes": ending_behavior == "vanish",
         }
         unfinished.note(job_dir, settings=settings, generation=made)  # from here on the video can be finished whatever happens
+        update_activity("unloading", f"Getting the graphics memory ready for {model_name}.")
+        make_room(workflow)
         prompt_id = queue_prompt(workflow)
         update_activity(
             "generating",
@@ -738,8 +737,6 @@ def _generate_guided_and_process(
         update_activity("uploading", "Uploading the picture and the driving clip to local ComfyUI.")
         reference_name = upload_image(prepared_path)
         driving_name = upload_image(workflow_driving_path)
-        update_activity("unloading", f"Freeing other models before loading {model_name}.")
-        free_memory()
         if pack:
             update_activity("building", f"Building the {model_name} motion-clip workflow.")
             workflow = _pack_graph(pack, "guided", f"SpriteStudio/{job_dir.name}_{pack.id}_guided", video_frames,
@@ -798,6 +795,8 @@ def _generate_guided_and_process(
             "subject": subject, "subject_name": subject_name,
         }
         unfinished.note(job_dir, settings=settings, generation=made)  # from here on the video can be finished whatever happens
+        update_activity("unloading", f"Getting the graphics memory ready for {model_name}.")
+        make_room(workflow)
         prompt_id = queue_prompt(workflow)
         update_activity(
             "generating",
@@ -1388,10 +1387,10 @@ def _generate_inbetween(job_dir, first_source, last_source, after_item_id, promp
             first, last = work / "first.png", work / "last.png"
         with GENERATION_LOCK:
             ensure_comfy_running()
-            free_memory()
             graph = build_h3_first_frame_workflow(upload_image(first), prompt, seed, video_frames,
                 filename_prefix=f"SpriteStudio/{job_dir.name}_h3_transition", last_image_name=upload_image(last),
                 width=canvas[0] if calibrated else 768, height=canvas[1] if calibrated else 768)
+            make_room(graph)
             prompt_id = queue_prompt(graph)
             update_activity("generating", f"H3 is rendering {video_frames} source frames between the two anchors.", prompt_id)
             history = wait_for_prompt(prompt_id)
@@ -1444,7 +1443,6 @@ def _generate_h3_guided_inbetween(job_dir, first_source, last_source, guide_vide
         last = _prepare_endpoint(last_source, work / "last.png", (768, 768), background_hex)
         with GENERATION_LOCK:
             ensure_comfy_running()
-            free_memory()
             update_activity("uploading", "Uploading both endpoint artworks and the motion guide built from the linked clips.")
             first_name, last_name = upload_image(first), upload_image(last)
             plate_name = upload_image(_backdrop_plate(work / "backdrop.png", background_hex))
@@ -1452,6 +1450,7 @@ def _generate_h3_guided_inbetween(job_dir, first_source, last_source, guide_vide
             workflow = build_h3_reference_workflow(first_name, prompt, seed, video_frames=video_frames,
                 driving_video_name=guide_name, filename_prefix=f"SpriteStudio/{job_dir.name}_h3_guided_transition",
                 extra_reference_names=[last_name, plate_name])
+            make_room(workflow)
             prompt_id = queue_prompt(workflow)
             update_activity("generating", f"H3 is rendering {video_frames} frames with the linked clips as its motion reference.", prompt_id)
             history = wait_for_prompt(prompt_id)
@@ -1492,7 +1491,6 @@ def _generate_h3_anchored_inbetween(job_dir, first_source, last_source, anchors,
     try:
         with GENERATION_LOCK:
             ensure_comfy_running()
-            free_memory()
             update_activity("uploading", "Uploading the pinned clips cut from the linked loops.")
             head_name, tail_name = upload_image(Path(anchors["head_video"])), upload_image(Path(anchors["tail_video"]))
             references = None
@@ -1502,6 +1500,7 @@ def _generate_h3_anchored_inbetween(job_dir, first_source, last_source, anchors,
                 references = [upload_image(first), upload_image(last), upload_image(_backdrop_plate(work / "backdrop.png", background_hex))]
             workflow = build_h3_anchored_workflow(prompt, seed, video_frames, head_name, head_n, tail_name, tail_n,
                 model=model, reference_names=references, filename_prefix=f"SpriteStudio/{job_dir.name}_h3_anchored")
+            make_room(workflow)
             prompt_id = queue_prompt(workflow)
             update_activity("generating", f"H3 is bridging {video_frames-head_n-tail_n} frames between {head_n} pinned and {tail_n} pinned frames.", prompt_id)
             history = wait_for_prompt(prompt_id)

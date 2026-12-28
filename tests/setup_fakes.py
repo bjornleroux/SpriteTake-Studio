@@ -95,7 +95,7 @@ class RenderCase(SetupCase):
         jobs = self.folder / "jobs"
         jobs.mkdir()
         self.queued = []
-        for name, value in (("JOBS_DIR", jobs), ("ensure_comfy_running", lambda: None), ("free_memory", lambda *a, **k: None),
+        for name, value in (("JOBS_DIR", jobs), ("ensure_comfy_running", lambda: None), ("make_room", lambda *a, **k: None),
                             ("upload_image", lambda path: f"up_{path.name}"), ("queue_prompt", lambda graph: self.queued.append(graph) or "id"),
                             ("wait_for_prompt", lambda prompt_id: {}), ("download_generated_video", self.video)):
             patcher = patch.object(main, name, value)

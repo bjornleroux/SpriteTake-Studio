@@ -46,7 +46,7 @@ class MiniMaxH3Test(unittest.TestCase):
                     writer.write(frame)
                 writer.release()
                 return path
-            with patch.object(main, "_require_h3_endpoints"), patch.object(main, "ensure_comfy_running"), patch.object(main, "free_memory"), \
+            with patch.object(main, "_require_h3_endpoints"), patch.object(main, "ensure_comfy_running"), patch.object(main, "make_room"), \
                  patch.object(main, "upload_image", side_effect=lambda path: path.name), patch.object(main, "queue_prompt", side_effect=queue), \
                  patch.object(main, "wait_for_prompt", return_value={}), patch.object(main, "download_generated_video", side_effect=download):
                 saved, generated = main._generate_inbetween(root, masters / "frame_000.png", masters / "frame_001.png",
