@@ -77,7 +77,7 @@ MODEL_PATHS = packs.ModelPaths()  # the built-in packs' files, wherever the user
 QWEN_KEYS = ("qwen_diffusion_model", "qwen_text_encoder", "qwen_vae", "qwen_lora")
 JOB_ID = re.compile(r"[a-f0-9]{12}")
 
-app = FastAPI(title="SpriteTake Studio", version="0.2.1")
+app = FastAPI(title="SpriteTake Studio", version="0.2.2")
 app.add_middleware(LocalOnly)
 app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 app.mount("/jobs", StaticFiles(directory=JOBS_DIR), name="jobs")

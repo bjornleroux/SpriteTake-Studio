@@ -43,7 +43,7 @@ def _preset(
 
 BUILT_IN_PRESETS = [
     _preset(
-        "idle", "Idle", "Idle", "The character holds their current full-body stance and performs a subtle readable idle cycle. The torso rises and falls gently, the shoulders and arms settle with a small natural sway, and the weight shifts slightly between the feet without changing position or facing direction.",
+        "idle", "Idle", "Idle", "The character stands still, relaxed and calm, taking slow, even breaths. Only the shoulders and arms move with each breath, rising and falling very slightly, while hair and loose clothing drift softly. The legs, hips and feet hold exactly the stance in the picture and the head stays at the same height.",
         "loop", "Match the intended in-game facing direction", 124, 12, 8,
     ),
     _preset(
