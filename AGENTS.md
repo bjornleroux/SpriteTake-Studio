@@ -19,6 +19,12 @@ For AI assistants asked to install SpriteTake Studio on someone's computer. The 
    - Mac: `.venv/bin/python -m app.main`, which keeps running in that terminal
 4. Its window (on a Mac, a browser page) opens after a few seconds. Check that it runs: `http://127.0.0.1:7865/api/health` answers with `"service":"sprite-studio"` and `"ready":true`. If another program uses port 7865, try 7867 to 7874. On Windows, errors are in `%LOCALAPPDATA%\SpriteStudio\sprite-studio.log`. Leave the app open for the user.
 
+**Update**
+
+1. Ask the user to close SpriteTake Studio.
+2. In its folder, run `git pull`. If it was installed from a ZIP file, download the new one and copy its files over the old ones. Never delete the folder: `data` holds the user's sprites and settings.
+3. Run the `pip install` command from step 2 of **Install** again, then start it and check it as in step 4.
+
 **Leave alone**
 
 - Do not download models or accept a licence for the user. They choose a model on the **Models** screen, which opens by itself the first time.

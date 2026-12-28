@@ -57,6 +57,7 @@ from .minimax_workflow import (
     build_h3_first_frame_workflow,
     build_h3_reference_workflow, build_h3_anchored_workflow)
 from .motion_source import generate_motion_guide, kimodo_available, kimodo_recipe, motion_source_record, motion_timeline
+from . import updates
 from .presets import create_custom_preset, delete_custom_preset, list_presets, update_custom_preset
 from .quality import (QWEN_MODELS, build_qwen_pose_workflow, normalize_reference, orientation_from_preset,
                       prepare_h3_endpoint_pair, preset_of, qwen_preparation_prompt)
@@ -77,7 +78,7 @@ MODEL_PATHS = packs.ModelPaths()  # the built-in packs' files, wherever the user
 QWEN_KEYS = ("qwen_diffusion_model", "qwen_text_encoder", "qwen_vae", "qwen_lora")
 JOB_ID = re.compile(r"[a-f0-9]{12}")
 
-app = FastAPI(title="SpriteTake Studio", version="0.2.2")
+app = FastAPI(title="SpriteTake Studio", version=updates.VERSION)
 app.add_middleware(LocalOnly)
 app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 app.mount("/jobs", StaticFiles(directory=JOBS_DIR), name="jobs")
@@ -198,6 +199,11 @@ def _model_choice(pack: packs.Pack, connected: bool) -> dict:
     waiting = {name: pack.missing(name) for name in pack.modes}
     return {"id": pack.id, "label": pack.name, "ready_modes": [name for name, files in waiting.items() if connected and not files],
             "missing_bytes": {name: sum(f.size or 0 for f in files) for name, files in waiting.items()}}
+
+
+@app.get("/api/update")
+def update():
+    return updates.check()
 
 
 @app.get("/api/status")

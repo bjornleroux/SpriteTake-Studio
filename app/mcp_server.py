@@ -28,6 +28,7 @@ from PIL import Image
 from . import local_server
 from .mcp_models import AnimationOptions, ImportOptions, SheetOptions
 from .game_models import CharacterProfile, Workflow, GameExport, Review
+from .updates import VERSION
 
 ROOT = Path(__file__).resolve().parents[1]
 IMAGE_LIMIT = 32 * 1024 * 1024
@@ -138,7 +139,7 @@ class SpriteStudioClient:
 
 
 def create_server(client: SpriteStudioClient) -> MCPServer:
-    server = MCPServer("SpriteTake Studio", version="0.2.2",
+    server = MCPServer("SpriteTake Studio", version=VERSION,
                      instructions="Animate a concept image with animate_sprite, poll get_sprite_task until completed, then use get_sprite_job or export_sprite_sheet. Check sprite_studio_status for model availability. Dimensions are export pixels, independent of model rendering resolution. Tasks continue in SpriteTake Studio after this MCP disconnects.")
     read_only = ToolAnnotations(read_only_hint=True, destructive_hint=False, open_world_hint=False)
     mutate = ToolAnnotations(read_only_hint=False, destructive_hint=False, open_world_hint=False)

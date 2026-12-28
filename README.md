@@ -82,6 +82,17 @@ These files are for Windows; on a Mac, use the command in step 3 of **Install it
 
 The first two are the same app with the same sprites and settings, and only one copy runs at a time. The third needs one more install first: `.venv\Scripts\python -m pip install -r requirements-mcp.txt`.
 
+### Update
+
+When a newer version is out, a message with a link to it appears on the first screen. For this, SpriteTake Studio asks GitHub for the newest version number when it opens.
+
+1. Close SpriteTake Studio.
+2. Get the new files. If you installed it with Git, run `git pull` in the SpriteTake Studio folder. If not, download the ZIP again and copy what is in its folder into yours, replacing the files there.
+3. Run the `pip install` command from step 3 of **Install it yourself** again, in case a package changed.
+4. Start it again.
+
+Your sprites, settings and models stay. An AI assistant can do this for you too: ask it to update SpriteTake Studio.
+
 ### Model packs
 
 A pack describes one model: its files, its licences and what it can do. SpriteTake Studio offers only the features the chosen pack supports. These packs are included (`packs/`); switch between them on the **Models** screen, or with **Video model** in the inspector:

@@ -1375,6 +1375,23 @@ async function restoreLastJob() {
   }
 }
 
+/** A newer version on GitHub. Hide keeps this version's message away; the next version shows its own. */
+const HIDDEN_UPDATE = 'spriteStudioHiddenUpdate';
+
+async function loadUpdate() {
+  let update;
+  try {
+    const response = await fetch('/api/update', { cache: 'no-store' });
+    if (!response.ok) return;
+    update = await response.json();
+  } catch { return; }
+  if (!update.newer || localStorage.getItem(HIDDEN_UPDATE) === update.latest) return;
+  $('#updateNote strong').textContent = `Version ${update.latest} is available. You have ${update.version}.`;
+  $('#updateNote a').href = update.url;
+  $('#hideUpdate').onclick = () => { localStorage.setItem(HIDDEN_UPDATE, update.latest); $('#updateNote').classList.add('hidden'); };
+  $('#updateNote').classList.remove('hidden');
+}
+
 /** Finished videos whose frames were never made: a later step failed, or the app closed. They need no new render. */
 let unfinishedRenders = [];
 let shownUnfinished = null;  // the one in the window; Make and Delete act on this one
@@ -2513,4 +2530,5 @@ try {
   if (saved && SUBJECTS[saved.kind]) setSubject(saved.kind, String(saved.name || '').slice(0, 60), { preset: false });
 } catch { /* A choice that cannot be read is made again. */ }
 Promise.all([loadStatus(), loadPresets().catch((error) => toast(error.message, true)), pollActivity(), restoreLastJob()]);
+loadUpdate();
 window.addEventListener('focus', () => { pollActivity(); loadUnfinished(); });  // an agent may have been at work

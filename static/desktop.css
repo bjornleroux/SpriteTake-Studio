@@ -314,6 +314,10 @@ body.resizing { cursor: col-resize; -webkit-user-select: none; user-select: none
 .unfinished-note:hover { background: var(--raised); }
 .unfinished-note strong { font-weight: 500; }
 .unfinished-note span { color: var(--text-3); font-size: var(--type-small); }
+.update-note { margin-top: var(--gutter); padding: 6px 8px 6px 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; border-radius: var(--radius-l); background: var(--panel); font-size: var(--type); }
+.update-note.hidden { display: none; }
+.update-note strong { font-weight: 500; }
+.update-note button { margin-left: auto; }
 @container modes (max-width: 330px) {
   .mode-card { grid-template-columns: 18px minmax(0, 1fr); }
   .mode-card .icon { grid-row: 1 / -1; }

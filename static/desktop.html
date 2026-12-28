@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#121212" />
   <title>SpriteTake Studio</title>
   <link rel="icon" href="/static/app-icon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="/static/desktop.css?v=20261226-spritetake10" />
+  <link rel="stylesheet" href="/static/desktop.css?v=20261228-spritetake11" />
 </head>
 <body>
   <header class="app-bar">
@@ -28,6 +28,7 @@
           <button class="mode-card" data-mode="import" type="button" aria-pressed="false"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="10" rx="1.5"/><path d="M5.5 3v10M10.5 3v10M2 6.5h3.5M2 9.5h3.5M10.5 6.5H14M10.5 9.5H14"/></svg><strong>Import video</strong><span>Curate an existing clip</span><em>Ready now</em></button>
         </div>
         <button id="unfinishedButton" class="unfinished-note hidden" type="button"><strong></strong><span>Finish it without rendering again</span></button>
+        <div id="updateNote" class="update-note hidden" role="status"><strong></strong><a target="_blank" rel="noopener noreferrer">How to update</a><button id="hideUpdate" class="secondary small" type="button">Hide</button></div>
       </div>
 
       <form id="generationForm" class="setup-grid">
@@ -198,7 +199,7 @@
   <dialog id="generationCandidatesDialog" class="generation-candidates-dialog"><div class="candidate-dialog-shell"><header><div><span class="eyebrow">Candidate generation</span><h2>Choose an animation</h2><p id="generationCandidateSummary">Compare the complete local renders before opening Curation.</p></div><button id="closeGenerationCandidatesButton" class="ghost-button small" type="button" aria-label="Close candidate comparison">Close</button></header><div id="generationCandidateGrid" class="generation-candidate-grid" role="group" aria-label="Generated animation candidates"></div><footer><span id="selectedGenerationCandidateSummary"></span><button id="useGenerationCandidateButton" class="primary" type="button">Open selected candidate in Curation</button></footer></div></dialog>
   <div id="shutdownScreen" class="shutdown-screen hidden"><div><svg class="app-mark" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M2 6 1.46 3.46 6.3 2.43 5.57 5.24zM6.65 5.01 7.38 2.2l2.83-.6-.73 2.81zM10.56 4.18l.73-2.81 2.1-.45.54 2.54zM2.75 7h10.5a.75.75 0 0 1 .75.75V14h-3v-1H9v1H7v-1H5v1H2V7.75A.75.75 0 0 1 2.75 7zM6 9v2h2V9zM10 9v2h2V9z"/></svg><h2>SpriteTake Studio is closed</h2><p>Local models are unloaded and the server has stopped.</p></div></div><div id="helpPopover" class="help-popover hidden" role="tooltip"></div><div id="toast" class="toast hidden" popover="manual" role="status"></div>
   <script src="/static/pickers.js?v=5"></script>
-  <script src="/static/app.js?v=20261224-spritetake9"></script>
+  <script src="/static/app.js?v=20261228-spritetake10"></script>
   <script src="/static/models.js?v=14"></script>
   <script src="/static/game-ui.js?v=20261224-spritetake9"></script>
 </body>
